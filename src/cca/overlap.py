@@ -121,6 +121,7 @@ class OverlapResult:
     consider: list[str] = field(default_factory=list)
     top: str | None = None
     pair: dict = field(default_factory=dict)  # eating disorder / OCD resolver, see pair.py
+    triage: dict = field(default_factory=dict)  # primary / secondary / referrals for all conditions, see triage.py
     latency_s: float = 0.0
 
     def to_dict(self) -> dict:
@@ -140,13 +141,15 @@ class Params:
 
 class OverlapAgent:
     def __init__(self, embedder, symptom_map: dict | None = None, params: Params | None = None, extractor=None,
-                 pair_resolver: bool = True):
+                 pair_resolver: bool = True, triage: bool = True):
         self.pair_resolver = pair_resolver
         self.map = symptom_map or json.loads(MAP_PATH.read_text())
         self.params = params or Params()
         self.embedder = embedder
         self.extractor = extractor or split_clauses
         self.conditions = self.map["conditions"]
+        from .triage import Triager
+        self.triager = Triager(self.map) if triage else None
         self.symptoms = {s["id"]: s for s in self.map["symptoms"]}
         texts, owners = [], []
         for s in self.map["symptoms"]:
@@ -231,5 +234,10 @@ class OverlapAgent:
             kept = {m.nearest for m in res.matches
                     if m.nearest and m.similarity >= p.pair_cutoff and not negated_phrase(m.phrase)}
             res.pair = resolve(text, kept).to_dict()
+        if self.triager is not None:
+            from .pair import negated_phrase
+            # scorer cutoff here (stricter than the ED/OCD resolver) to keep secondary flags quiet
+            kept = {m.symptom for m in res.matches if m.symptom and not negated_phrase(m.phrase)}
+            res.triage = self.triager.run(text, kept, res.scores, res.pair or None, res.top).to_dict()
         res.latency_s = round(time.monotonic() - t0, 3)
         return res

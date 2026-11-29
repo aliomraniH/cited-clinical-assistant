@@ -1,0 +1,45 @@
+{
+  "version": "0.1-draft",
+  "note": "Primary/secondary and referral layer for the overlap agent. Our own wording, draft for clinician review. Not a diagnosis and not treatment advice; referral notes say who could assess, not what to prescribe.",
+  "cues": {
+    "gad": "worr\\w* (?:about|over) (?:everything|many|lots of|work|health|money|family|the future|small things)|what if|can'?t stop worrying|always worried",
+    "depression": "hopeless\\w*|empty|sad (?:most|every) day|down most days|no pleasure|(?:nothing|no longer) (?:is )?enjoy\\w*|lost interest|worthless\\w*|tearful",
+    "ptsd": "trauma\\w*|accident|assault\\w*|attack\\w*|combat|deployment|crash|abuse\\w*|the event|what happened|since the (?:accident|attack|crash|assault|fire|war)",
+    "ocd": "germs?|contaminat\\w*|harm\\w*|just right|symmetr\\w*|locks?|locked|stove|checking|counting|ritual\\w*",
+    "adhd": "since childhood|as a child|since (?:grade|primary|elementary) school|teachers|report cards?|always been (?:distract\\w*|forgetful|disorgani\\w*|restless)|loses (?:things|keys|track)",
+    "substance_use": "drink\\w*|alcohol|beer|wine|liquor|drugs?|cannabis|marijuana|opioid\\w*|pills|getting high|hangover\\w*",
+    "eating_disorder": "weight|body (?:shape|size)|thin(?:ner)?|getting (?:larger|bigger)|becoming larger|skip(?:s|ping)? meals|portions?|extra pounds"
+  },
+  "referral": {
+    "gad": "Anxiety features: therapy (CBT) through primary care or a psychologist is a common start. Consider a psychiatrist if symptoms are severe, not improving, or occur with other conditions.",
+    "depression": "Depression features: consider a psychiatrist if symptoms are severe, not improving with first steps, include psychotic features, or if there is any history of mania (this changes medication choices).",
+    "ptsd": "PTSD features: consider a trauma-focused therapist (for example CPT or PE). Consider a psychiatrist for medication or when depression, substance use or sleep problems are also present.",
+    "ocd": "OCD features: first-line care is exposure and response prevention and may include medication. Consider referral to a psychiatrist or an OCD specialist.",
+    "adhd": "Attention features: a formal assessment by a psychiatrist or psychologist is needed to confirm; medication is managed by a psychiatrist or prescriber. Check for substance use before stimulants.",
+    "substance_use": "Substance use features: consider addiction medicine or an addiction psychiatrist. Stopping alcohol or sedatives suddenly can be medically dangerous; withdrawal needs medical supervision.",
+    "eating_disorder": "Eating disorder features: consider a medical check (vital signs, labs) and referral to an eating disorder specialist; a psychiatrist if mood, anxiety or OCD features are also present."
+  },
+  "multi_referral": "More than one condition may be present. A psychiatric evaluation can sort out which is primary and plan treatment for both.",
+  "red_flags": [
+    {"id": "withdrawal", "pattern": "shak\\w* (?:in the morning|until (?:he|she|they) drinks?)|drinks? in the morning|seizures?|\\bDTs\\b|delirium tremens|sweats? and (?:nausea|shakes)", "message": "Possible withdrawal: alcohol or sedative withdrawal can be dangerous. Urgent medical assessment, not a routine referral."},
+    {"id": "psychosis", "pattern": "hear\\w* voices|voices (?:telling|that)|seeing things (?:that are not|others can'?t)|paranoi\\w*|being watched|being followed", "message": "Possible psychotic features: prompt psychiatric assessment."},
+    {"id": "mania", "pattern": "(?:days|nights) without (?:sleep|sleeping)|barely sleeps? but (?:full of|has lots of) energy|racing thoughts|spending spree|feels? invincible", "message": "Possible manic features: psychiatric assessment before any antidepressant is considered."},
+    {"id": "medical_ed", "pattern": "faint\\w*|passed out|dizzy (?:when|on) standing|chest pain|heart (?:racing|pounding) at rest|stopped (?:her|their) periods?|missed periods?", "message": "Possible medical risk with eating changes: same-day medical check (vital signs, heart rhythm, labs)."}
+  ],
+  "sequence_questions": {
+    "depression|substance_use": "Which came first, the low mood or the substance use? Does the low mood continue after several weeks without using?",
+    "gad|substance_use": "Did the worry start before the drinking or use? Does it get worse when stopping (withdrawal) or continue when sober?",
+    "ptsd|substance_use": "Did the use start or increase after the traumatic event, to block memories or sleep?",
+    "depression|ptsd": "Did the low mood start after the traumatic event, and is it tied to reminders?",
+    "depression|gad": "Which came first, the worry or the low mood? Is the worry about many things, or mostly guilt and hopelessness?",
+    "gad|ptsd": "Is the fear about many possible future events, or about reminders of something that happened?",
+    "gad|ocd": "Are the thoughts realistic worries about everyday life, or unwanted thoughts that feel senseless and lead to rituals?",
+    "depression|ocd": "Did the low mood follow the time and distress the rituals take?",
+    "ocd|ptsd": "Are the unwanted thoughts memories of a real event, or feared things that have not happened?",
+    "adhd|gad": "Has the restlessness and poor focus been there since childhood, even when not worried?",
+    "adhd|depression": "Has the poor focus been there since childhood, or did it start with the low mood?",
+    "adhd|substance_use": "Were attention problems present before any substance use, since childhood?",
+    "depression|eating_disorder": "Is the eating change from low appetite, or deliberate restriction about weight or shape?",
+    "eating_disorder|ocd": "Is the rule or ritual about weight, body shape or eating, or about preventing harm or feeling just right? Which came first?"
+  }
+}

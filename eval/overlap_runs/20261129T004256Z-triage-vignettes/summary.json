@@ -1,0 +1,42 @@
+{
+  "run_id": "20261129T004256Z-triage-vignettes",
+  "params": {
+    "cutoff": 0.7,
+    "min_score": 0.3,
+    "margin": 0.35,
+    "consider_min": 0.25,
+    "cap": 6.0,
+    "consider_needs_specific": true,
+    "pair_cutoff": 0.62
+  },
+  "dev": {
+    "before": {
+      "primary_correct_pct": 83.3,
+      "comorbid_both_surfaced_pct": 86.7,
+      "single_extra_condition_any_pct": 22.2,
+      "single_extra_condition_strong_pct": 22.2
+    },
+    "after": {
+      "primary_correct_pct": 85.0,
+      "comorbid_both_surfaced_pct": 100.0,
+      "single_extra_condition_any_pct": 42.2,
+      "single_extra_condition_strong_pct": 13.3,
+      "referral_note_when_surfaced_pct": 100.0
+    }
+  },
+  "test": {
+    "before": {
+      "primary_correct_pct": 83.3,
+      "comorbid_both_surfaced_pct": 60.0,
+      "single_extra_condition_any_pct": 24.4,
+      "single_extra_condition_strong_pct": 24.4
+    },
+    "after": {
+      "primary_correct_pct": 88.3,
+      "comorbid_both_surfaced_pct": 86.7,
+      "single_extra_condition_any_pct": 53.3,
+      "single_extra_condition_strong_pct": 15.6,
+      "referral_note_when_surfaced_pct": 100.0
+    }
+  }
+}
