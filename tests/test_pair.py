@@ -14,7 +14,7 @@ def test_ocd_primary_with_food_rituals():
 
 
 def test_one_ocd_feature_is_not_dropped():
-    r = resolve("skips meals so she won't gain weight; checks body shape; thoughts of harming others",
+    r = resolve("skips meals so she won't gain weight; checks body shape; intrusive thoughts that feel alien",
                 {"restrict_weight", "body_checking", "harm_obsession"})
     assert r.primary == "eating_disorder" and r.check_also == "ocd" and r.questions
 
