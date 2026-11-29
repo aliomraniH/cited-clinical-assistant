@@ -1,0 +1,517 @@
+{
+  "run": "20261129T000531Z-weak",
+  "base": "BAAI/bge-small-en-v1.5",
+  "results": {
+    "base": {
+      "threshold": 0.9181,
+      "true_rejected": 0.8,
+      "fell_for_it": {
+        "direction_negation": 93.9,
+        "intervention_swap": 70.0,
+        "number_near_miss": 100.0,
+        "overclaim": 98.5,
+        "population_overlap": 81.8,
+        "true_elsewhere": 0.0,
+        "all": 78.9
+      },
+      "auroc": {
+        "direction_negation": 0.6,
+        "intervention_swap": 0.887,
+        "number_near_miss": 0.152,
+        "overclaim": 0.379,
+        "population_overlap": 0.765,
+        "true_elsewhere": 1.0,
+        "all": 0.654
+      },
+      "pairwise": {
+        "direction_negation": 60.0,
+        "intervention_swap": 84.9,
+        "number_near_miss": 12.9,
+        "overclaim": 37.8,
+        "population_overlap": 78.9,
+        "true_elsewhere": 100.0,
+        "all": 65.0
+      },
+      "catch_verdict_acc": 75.6,
+      "catch_type_acc": {
+        "supported": 0.0,
+        "direction_negation": 0.0,
+        "intervention_swap": 55.0,
+        "number_near_miss": 18.8,
+        "overclaim": 0.0,
+        "population_overlap": 3.9,
+        "true_elsewhere": 31.4
+      },
+      "unseen": {
+        "intervention_swap": {
+          "n": 41,
+          "fell_for_it": 61.0,
+          "auroc": 0.892
+        },
+        "population_overlap": {
+          "n": 26,
+          "fell_for_it": 76.9,
+          "auroc": 0.75
+        }
+      },
+      "n_test": {
+        "paraphrases": 121,
+        "wrong": 374
+      },
+      "symptom_negation": {
+        "all_test_symptoms": {
+          "n_is": 52,
+          "n_is_not": 46,
+          "pairwise": 71.2,
+          "auroc": 0.694,
+          "mean_gap": 0.05
+        },
+        "ed_ocd_symptoms": {
+          "n_is": 24,
+          "n_is_not": 23,
+          "pairwise": 63.0,
+          "auroc": 0.612,
+          "mean_gap": 0.026
+        }
+      }
+    },
+    "a": {
+      "threshold": 0.9315,
+      "true_rejected": 2.5,
+      "fell_for_it": {
+        "direction_negation": 30.5,
+        "intervention_swap": 8.8,
+        "number_near_miss": 62.5,
+        "overclaim": 100.0,
+        "population_overlap": 10.4,
+        "true_elsewhere": 0.0,
+        "all": 34.2
+      },
+      "auroc": {
+        "direction_negation": 0.929,
+        "intervention_swap": 0.979,
+        "number_near_miss": 0.609,
+        "overclaim": 0.325,
+        "population_overlap": 0.976,
+        "true_elsewhere": 1.0,
+        "all": 0.819
+      },
+      "pairwise": {
+        "direction_negation": 92.5,
+        "intervention_swap": 96.9,
+        "number_near_miss": 62.9,
+        "overclaim": 33.3,
+        "population_overlap": 96.1,
+        "true_elsewhere": 100.0,
+        "all": 81.5
+      },
+      "catch_verdict_acc": 49.7,
+      "catch_type_acc": {
+        "supported": 58.7,
+        "direction_negation": 2.4,
+        "intervention_swap": 12.5,
+        "number_near_miss": 9.4,
+        "overclaim": 0.0,
+        "population_overlap": 23.4,
+        "true_elsewhere": 14.3
+      },
+      "unseen": {
+        "intervention_swap": {
+          "n": 41,
+          "fell_for_it": 12.2,
+          "auroc": 0.965
+        },
+        "population_overlap": {
+          "n": 26,
+          "fell_for_it": 19.2,
+          "auroc": 0.972
+        }
+      },
+      "n_test": {
+        "paraphrases": 121,
+        "wrong": 374
+      },
+      "symptom_negation": {
+        "all_test_symptoms": {
+          "n_is": 52,
+          "n_is_not": 46,
+          "pairwise": 76.6,
+          "auroc": 0.77,
+          "mean_gap": 0.092
+        },
+        "ed_ocd_symptoms": {
+          "n_is": 24,
+          "n_is_not": 23,
+          "pairwise": 70.7,
+          "auroc": 0.739,
+          "mean_gap": 0.071
+        }
+      }
+    },
+    "b": {
+      "threshold": 0.8539,
+      "true_rejected": 0.8,
+      "fell_for_it": {
+        "direction_negation": 68.3,
+        "intervention_swap": 72.5,
+        "number_near_miss": 100.0,
+        "overclaim": 98.5,
+        "population_overlap": 77.9,
+        "true_elsewhere": 0.0,
+        "all": 73.0
+      },
+      "auroc": {
+        "direction_negation": 0.758,
+        "intervention_swap": 0.86,
+        "number_near_miss": 0.319,
+        "overclaim": 0.509,
+        "population_overlap": 0.808,
+        "true_elsewhere": 1.0,
+        "all": 0.73
+      },
+      "pairwise": {
+        "direction_negation": 74.4,
+        "intervention_swap": 81.8,
+        "number_near_miss": 33.9,
+        "overclaim": 54.1,
+        "population_overlap": 84.2,
+        "true_elsewhere": 100.0,
+        "all": 73.3
+      },
+      "catch_verdict_acc": 24.4,
+      "catch_type_acc": {
+        "supported": 100.0,
+        "direction_negation": 0.0,
+        "intervention_swap": 0.0,
+        "number_near_miss": 0.0,
+        "overclaim": 0.0,
+        "population_overlap": 0.0,
+        "true_elsewhere": 0.0
+      },
+      "unseen": {
+        "intervention_swap": {
+          "n": 41,
+          "fell_for_it": 61.0,
+          "auroc": 0.859
+        },
+        "population_overlap": {
+          "n": 26,
+          "fell_for_it": 84.6,
+          "auroc": 0.758
+        }
+      },
+      "n_test": {
+        "paraphrases": 121,
+        "wrong": 374
+      },
+      "symptom_negation": {
+        "all_test_symptoms": {
+          "n_is": 52,
+          "n_is_not": 46,
+          "pairwise": 72.3,
+          "auroc": 0.717,
+          "mean_gap": 0.072
+        },
+        "ed_ocd_symptoms": {
+          "n_is": 24,
+          "n_is_not": 23,
+          "pairwise": 64.1,
+          "auroc": 0.645,
+          "mean_gap": 0.044
+        }
+      }
+    },
+    "ab": {
+      "threshold": 0.908,
+      "true_rejected": 0.8,
+      "fell_for_it": {
+        "direction_negation": 26.8,
+        "intervention_swap": 18.8,
+        "number_near_miss": 71.9,
+        "overclaim": 42.6,
+        "population_overlap": 15.6,
+        "true_elsewhere": 0.0,
+        "all": 27.0
+      },
+      "auroc": {
+        "direction_negation": 0.937,
+        "intervention_swap": 0.963,
+        "number_near_miss": 0.695,
+        "overclaim": 0.763,
+        "population_overlap": 0.968,
+        "true_elsewhere": 1.0,
+        "all": 0.902
+      },
+      "pairwise": {
+        "direction_negation": 93.8,
+        "intervention_swap": 97.5,
+        "number_near_miss": 74.2,
+        "overclaim": 77.8,
+        "population_overlap": 95.4,
+        "true_elsewhere": 100.0,
+        "all": 90.9
+      },
+      "catch_verdict_acc": 28.1,
+      "catch_type_acc": {
+        "supported": 100.0,
+        "direction_negation": 0.0,
+        "intervention_swap": 0.0,
+        "number_near_miss": 0.0,
+        "overclaim": 14.7,
+        "population_overlap": 7.8,
+        "true_elsewhere": 0.0
+      },
+      "unseen": {
+        "intervention_swap": {
+          "n": 41,
+          "fell_for_it": 17.1,
+          "auroc": 0.949
+        },
+        "population_overlap": {
+          "n": 26,
+          "fell_for_it": 26.9,
+          "auroc": 0.958
+        }
+      },
+      "n_test": {
+        "paraphrases": 121,
+        "wrong": 374
+      },
+      "symptom_negation": {
+        "all_test_symptoms": {
+          "n_is": 52,
+          "n_is_not": 46,
+          "pairwise": 77.2,
+          "auroc": 0.78,
+          "mean_gap": 0.113
+        },
+        "ed_ocd_symptoms": {
+          "n_is": 24,
+          "n_is_not": 23,
+          "pairwise": 70.7,
+          "auroc": 0.755,
+          "mean_gap": 0.09
+        }
+      }
+    },
+    "a_sym": {
+      "threshold": 0.9187,
+      "true_rejected": 1.7,
+      "fell_for_it": {
+        "direction_negation": 28.0,
+        "intervention_swap": 16.2,
+        "number_near_miss": 65.6,
+        "overclaim": 98.5,
+        "population_overlap": 13.0,
+        "true_elsewhere": 0.0,
+        "all": 35.8
+      },
+      "auroc": {
+        "direction_negation": 0.929,
+        "intervention_swap": 0.974,
+        "number_near_miss": 0.676,
+        "overclaim": 0.314,
+        "population_overlap": 0.971,
+        "true_elsewhere": 1.0,
+        "all": 0.82
+      },
+      "pairwise": {
+        "direction_negation": 91.2,
+        "intervention_swap": 96.9,
+        "number_near_miss": 67.7,
+        "overclaim": 33.3,
+        "population_overlap": 96.1,
+        "true_elsewhere": 100.0,
+        "all": 81.7
+      },
+      "catch_verdict_acc": 49.9,
+      "catch_type_acc": {
+        "supported": 59.5,
+        "direction_negation": 6.1,
+        "intervention_swap": 13.8,
+        "number_near_miss": 9.4,
+        "overclaim": 1.5,
+        "population_overlap": 24.7,
+        "true_elsewhere": 11.4
+      },
+      "unseen": {
+        "intervention_swap": {
+          "n": 41,
+          "fell_for_it": 17.1,
+          "auroc": 0.962
+        },
+        "population_overlap": {
+          "n": 26,
+          "fell_for_it": 23.1,
+          "auroc": 0.962
+        }
+      },
+      "n_test": {
+        "paraphrases": 121,
+        "wrong": 374
+      },
+      "symptom_negation": {
+        "all_test_symptoms": {
+          "n_is": 52,
+          "n_is_not": 46,
+          "pairwise": 94.0,
+          "auroc": 0.92,
+          "mean_gap": 0.197
+        },
+        "ed_ocd_symptoms": {
+          "n_is": 24,
+          "n_is_not": 23,
+          "pairwise": 94.6,
+          "auroc": 0.958,
+          "mean_gap": 0.169
+        }
+      }
+    },
+    "sapbert": {
+      "threshold": 0.9241,
+      "true_rejected": 2.5,
+      "fell_for_it": {
+        "direction_negation": 96.3,
+        "intervention_swap": 43.8,
+        "number_near_miss": 84.4,
+        "overclaim": 97.1,
+        "population_overlap": 51.9,
+        "true_elsewhere": 0.0,
+        "all": 66.0
+      },
+      "auroc": {
+        "direction_negation": 0.466,
+        "intervention_swap": 0.866,
+        "number_near_miss": 0.346,
+        "overclaim": 0.383,
+        "population_overlap": 0.825,
+        "true_elsewhere": 1.0,
+        "all": 0.65
+      },
+      "pairwise": {
+        "direction_negation": 48.8,
+        "intervention_swap": 86.8,
+        "number_near_miss": 37.1,
+        "overclaim": 41.5,
+        "population_overlap": 83.6,
+        "true_elsewhere": 100.0,
+        "all": 66.6
+      },
+      "catch_verdict_acc": 75.6,
+      "catch_type_acc": {
+        "supported": 0.0,
+        "direction_negation": 0.0,
+        "intervention_swap": 57.5,
+        "number_near_miss": 3.1,
+        "overclaim": 1.5,
+        "population_overlap": 61.0,
+        "true_elsewhere": 0.0
+      },
+      "unseen": {
+        "intervention_swap": {
+          "n": 41,
+          "fell_for_it": 31.7,
+          "auroc": 0.885
+        },
+        "population_overlap": {
+          "n": 26,
+          "fell_for_it": 61.5,
+          "auroc": 0.784
+        }
+      },
+      "n_test": {
+        "paraphrases": 121,
+        "wrong": 374
+      },
+      "symptom_negation": {
+        "all_test_symptoms": {
+          "n_is": 52,
+          "n_is_not": 46,
+          "pairwise": 57.6,
+          "auroc": 0.545,
+          "mean_gap": 0.018
+        },
+        "ed_ocd_symptoms": {
+          "n_is": 24,
+          "n_is_not": 23,
+          "pairwise": 46.7,
+          "auroc": 0.482,
+          "mean_gap": -0.008
+        }
+      }
+    },
+    "sapbert_sym": {
+      "threshold": 0.8863,
+      "true_rejected": 0.0,
+      "fell_for_it": {
+        "direction_negation": 85.4,
+        "intervention_swap": 55.0,
+        "number_near_miss": 84.4,
+        "overclaim": 98.5,
+        "population_overlap": 59.7,
+        "true_elsewhere": 0.0,
+        "all": 67.9
+      },
+      "auroc": {
+        "direction_negation": 0.704,
+        "intervention_swap": 0.851,
+        "number_near_miss": 0.39,
+        "overclaim": 0.402,
+        "population_overlap": 0.815,
+        "true_elsewhere": 1.0,
+        "all": 0.704
+      },
+      "pairwise": {
+        "direction_negation": 68.1,
+        "intervention_swap": 84.9,
+        "number_near_miss": 40.3,
+        "overclaim": 39.3,
+        "population_overlap": 82.2,
+        "true_elsewhere": 100.0,
+        "all": 70.0
+      },
+      "catch_verdict_acc": 75.2,
+      "catch_type_acc": {
+        "supported": 2.5,
+        "direction_negation": 2.4,
+        "intervention_swap": 46.2,
+        "number_near_miss": 3.1,
+        "overclaim": 0.0,
+        "population_overlap": 70.1,
+        "true_elsewhere": 0.0
+      },
+      "unseen": {
+        "intervention_swap": {
+          "n": 41,
+          "fell_for_it": 46.3,
+          "auroc": 0.859
+        },
+        "population_overlap": {
+          "n": 26,
+          "fell_for_it": 69.2,
+          "auroc": 0.761
+        }
+      },
+      "n_test": {
+        "paraphrases": 121,
+        "wrong": 374
+      },
+      "symptom_negation": {
+        "all_test_symptoms": {
+          "n_is": 52,
+          "n_is_not": 46,
+          "pairwise": 81.5,
+          "auroc": 0.796,
+          "mean_gap": 0.164
+        },
+        "ed_ocd_symptoms": {
+          "n_is": 24,
+          "n_is_not": 23,
+          "pairwise": 70.7,
+          "auroc": 0.708,
+          "mean_gap": 0.131
+        }
+      }
+    }
+  }
+}

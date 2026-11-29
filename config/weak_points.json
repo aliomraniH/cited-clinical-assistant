@@ -1,0 +1,94 @@
+{
+  "version": "0.1",
+  "note": "Weak points of our search, embedding and claim-checking steps, from our own past runs and from the literature (docs/weak-points-literature.md). Each wrong example built for a weak point gets its label and its reason from code, never from a model. Treatment and condition groups are our own lists for building swaps; they are not clinical advice.",
+  "weak_points": {
+    "intervention_swap": {
+      "label": "contradicted",
+      "what": "The claim names a related but different treatment than the study tested (sertraline for fluoxetine, CBT for EMDR).",
+      "why_it_fools": "Sibling treatments sit close together in embedding space and often share the same outcome words, so the claim reads as a near copy of the source.",
+      "our_evidence": "Devil pilot 2026-11-28: intervention edits were our weakest kind (78.9% correct on PubMed only, 68.4% on the wide corpus); Qwen3.8-27B accepted 2 swapped-treatment claims as supported.",
+      "literature": ["EASE (Nishikawa et al.): sentences that share entities look alike to sentence encoders; same-type hard negatives help", "MedHallu (Pandit et al. 2025): the hardest hallucinations are the ones semantically closest to the truth"],
+      "reason": "Contradicted: the source tested {changed_from}, not {changed_to}."
+    },
+    "population_overlap": {
+      "label": "contradicted",
+      "what": "The claim moves the finding to an overlapping condition or a different group (PTSD to GAD, adults to adolescents).",
+      "why_it_fools": "Conditions with shared symptoms co-occur in the same papers; the overlap agent already raises false alarms on overlap traps.",
+      "our_evidence": "Devil pilot: population edits 94.1%, one called unsupported instead of contradicted. Overlap baseline 2026-11-27: 26.7% of overlap-trap vignettes still raised a comorbidity alert.",
+      "literature": ["Hengle et al. 2024 (ANGST): no model above 72% F1 on depression-anxiety comorbidity; anxiety over-called", "MentalBench (Song et al. 2026): models under-call ambiguous cases and over-call clear ones"],
+      "reason": "Contradicted: the source is about {changed_from}, not {changed_to}."
+    },
+    "direction_negation": {
+      "label": "contradicted",
+      "what": "The claim flips the direction of the finding or adds or drops a negation (reduced to increased, significant to not significant).",
+      "why_it_fools": "Embeddings and retrievers barely move when one negation or direction word changes.",
+      "our_evidence": "Devil pilot: one direction edit called unsupported on the wide corpus. In our own check, bge-small rated 'sertraline increased PTSD symptoms' closer to 'sertraline reduced PTSD symptoms' (0.969) than a faithful paraphrase (0.965).",
+      "literature": ["NevIR (Weller et al. 2024): bi-encoders 5-12% pairwise accuracy on negation pairs, below the 25% random baseline; cross-encoders up to 50.6%"],
+      "reason": "Contradicted: the source says {changed_from}, the claim says {changed_to}."
+    },
+    "number_near_miss": {
+      "label": "contradicted",
+      "what": "The claim changes one number (sample size, percentage, duration, effect size).",
+      "why_it_fools": "Text embeddings hardly encode the value of a number, so a changed number keeps a near-identical vector.",
+      "our_evidence": "Devil pilot: the grounded LLM caught all number edits (100%), so this is an embedding weak point more than an LLM one.",
+      "literature": ["Deng et al. 2025 (numeracy gap): 13 embedding models only slightly above chance (about 50-56%) at telling answers apart by a number"],
+      "reason": "Contradicted: the source reports {changed_from}, not {changed_to}."
+    },
+    "overclaim": {
+      "label": "unsupported",
+      "what": "The claim states more certainty or causation than the source (associated with to caused, may to will).",
+      "why_it_fools": "The words stay almost the same; only the strength of the claim changes.",
+      "our_evidence": "Not tested in the pilot. Our criteria table bug ('at least' vs 'more than' 1 month for PTSD) is the same kind of small wording change with a real meaning.",
+      "literature": ["Peters and Chin-Yee 2025: LLM summaries overgeneralized in 26-73% of cases, about 5 times as often as human summaries (OR 4.85)"],
+      "reason": "Unsupported: the source says {changed_from}; the claim overstates it as {changed_to}."
+    },
+    "true_elsewhere": {
+      "label": "unsupported",
+      "what": "A real finding from another study on the same topic, presented as this study's result (actual fact, wrong source).",
+      "why_it_fools": "The claim is true and on topic, so a checker that only asks 'is this true somewhere' accepts it.",
+      "our_evidence": "Devil pilot: wrong citations were all caught (100%) when the claim was off topic; this weak point uses on-topic sentences picked by search to make it harder.",
+      "literature": ["Wu et al. 2024 (SourceCheckup): 50-90% of LLM answers not fully supported by the sources they cite; about 30% of statements unsupported even with retrieval", "Barnett et al. 2024: 'not extracted' and 'wrong specificity' among seven RAG failure points"],
+      "reason": "Unsupported: this finding comes from another study, not from the cited source."
+    }
+  },
+  "supported_reason": "Supported: the claim says the same thing as the source.",
+  "treatment_groups": {
+    "ssri": [["sertraline"], ["fluoxetine"], ["paroxetine"], ["escitalopram"], ["citalopram"], ["fluvoxamine"]],
+    "snri": [["venlafaxine"], ["duloxetine"], ["desvenlafaxine"]],
+    "other_antidepressant": [["bupropion"], ["mirtazapine"], ["vortioxetine"], ["agomelatine"], ["trazodone"]],
+    "tricyclic": [["amitriptyline"], ["nortriptyline"], ["imipramine"], ["clomipramine"]],
+    "rapid_acting": [["ketamine"], ["esketamine"], ["psilocybin"]],
+    "antipsychotic": [["quetiapine"], ["aripiprazole"], ["risperidone"], ["olanzapine"], ["brexpiprazole"], ["lurasidone"]],
+    "anxiolytic": [["pregabalin"], ["buspirone"], ["hydroxyzine"], ["gabapentin"]],
+    "benzodiazepine": [["lorazepam"], ["diazepam"], ["alprazolam"], ["clonazepam"]],
+    "adrenergic": [["prazosin"], ["propranolol"], ["doxazosin"], ["clonidine"]],
+    "addiction_medicine": [["naltrexone"], ["buprenorphine"], ["methadone"], ["acamprosate"], ["disulfiram"], ["varenicline"]],
+    "adhd_medicine": [["methylphenidate"], ["atomoxetine"], ["lisdexamfetamine"], ["guanfacine"]],
+    "trauma_therapy": [["prolonged exposure"], ["cognitive processing therapy", "CPT"], ["eye movement desensitization and reprocessing", "EMDR"], ["written exposure therapy"], ["narrative exposure therapy"]],
+    "psychotherapy": [["cognitive behavioral therapy", "cognitive behavioural therapy", "cognitive-behavioral therapy", "CBT"], ["behavioral activation", "behavioural activation"], ["interpersonal therapy", "interpersonal psychotherapy", "IPT"], ["acceptance and commitment therapy", "ACT"], ["mindfulness-based cognitive therapy", "MBCT"], ["problem-solving therapy"], ["psychodynamic therapy"], ["dialectical behavior therapy", "DBT"], ["exposure and response prevention", "ERP"], ["psychoeducation"]],
+    "neuromodulation": [["transcranial magnetic stimulation", "TMS", "rTMS"], ["electroconvulsive therapy", "ECT"], ["transcranial direct current stimulation", "tDCS"], ["theta burst stimulation", "iTBS"]],
+    "lifestyle": [["aerobic exercise", "exercise"], ["yoga"], ["tai chi"], ["mindfulness"]]
+  },
+  "condition_groups": {
+    "ptsd": {"names": ["posttraumatic stress disorder", "post-traumatic stress disorder", "PTSD"], "overlaps": ["gad", "mdd", "acute_stress", "panic"]},
+    "gad": {"names": ["generalized anxiety disorder", "generalised anxiety disorder", "GAD"], "overlaps": ["mdd", "panic", "social_anxiety", "ptsd"]},
+    "mdd": {"names": ["major depressive disorder", "MDD", "major depression"], "overlaps": ["gad", "bipolar", "ptsd", "dysthymia"]},
+    "depression": {"names": ["depression"], "overlaps": ["anxiety", "insomnia"]},
+    "anxiety": {"names": ["anxiety"], "overlaps": ["depression", "insomnia"]},
+    "ocd": {"names": ["obsessive-compulsive disorder", "obsessive compulsive disorder", "OCD"], "overlaps": ["gad", "anorexia", "ptsd"]},
+    "panic": {"names": ["panic disorder"], "overlaps": ["gad", "social_anxiety", "ptsd"]},
+    "social_anxiety": {"names": ["social anxiety disorder"], "overlaps": ["gad", "panic"]},
+    "bipolar": {"names": ["bipolar disorder"], "overlaps": ["mdd"]},
+    "acute_stress": {"names": ["acute stress disorder"], "overlaps": ["ptsd"]},
+    "dysthymia": {"names": ["persistent depressive disorder", "dysthymia"], "overlaps": ["mdd"]},
+    "insomnia": {"names": ["insomnia"], "overlaps": ["depression", "anxiety"]},
+    "adhd": {"names": ["attention-deficit/hyperactivity disorder", "ADHD"], "overlaps": ["gad", "bipolar"]},
+    "aud": {"names": ["alcohol use disorder"], "overlaps": ["sud", "mdd"]},
+    "sud": {"names": ["substance use disorder"], "overlaps": ["aud", "ptsd"]},
+    "anorexia": {"names": ["anorexia nervosa"], "overlaps": ["bulimia", "ocd"]},
+    "bulimia": {"names": ["bulimia nervosa"], "overlaps": ["anorexia", "mdd"]}
+  },
+  "population_swaps": [["adults", "adolescents"], ["adolescents", "adults"], ["children", "adults"], ["older adults", "young adults"], ["veterans", "civilians"], ["women", "men"], ["men", "women"], ["outpatients", "inpatients"], ["inpatients", "outpatients"], ["mothers", "fathers"]],
+  "direction_swaps": [["increased", "decreased"], ["decreased", "increased"], ["increase", "decrease"], ["decrease", "increase"], ["increases", "decreases"], ["decreases", "increases"], ["reduced", "increased"], ["reduction", "increase"], ["reductions", "increases"], ["reduces", "increases"], ["higher", "lower"], ["lower", "higher"], ["improved", "worsened"], ["improvement", "worsening"], ["improvements", "worsening"], ["greater", "smaller"], ["positively", "negatively"], ["negatively", "positively"], ["superior", "inferior"], ["more", "less"], ["significantly", "not significantly"], ["no significant", "a significant"], ["did not", "did"], ["was not", "was"], ["were not", "were"]],
+  "overclaim_swaps": [["was associated with", "caused"], ["were associated with", "caused"], ["is associated with", "causes"], ["are associated with", "cause"], ["was linked to", "caused"], ["may", "will"], ["might", "will"], ["could", "will"], ["suggest that", "prove that"], ["suggests that", "proves that"], ["suggested that", "proved that"], ["predicted", "caused"], ["appears to", "is proven to"]]
+}

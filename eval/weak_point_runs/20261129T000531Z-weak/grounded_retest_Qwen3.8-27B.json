@@ -1,0 +1,330 @@
+{
+  "grounded": "hf:Qwen/Qwen3.8-27B",
+  "prompt": "standard",
+  "n_test": 495,
+  "gates": {
+    "base": {
+      "threshold": 0.9161,
+      "fell_for_it": 7.2,
+      "true_rejected": 2.5,
+      "accuracy": 86.1,
+      "unparsed": 2,
+      "by_weak_point": {
+        "intervention_swap": {
+          "n": 80,
+          "fell": 1,
+          "correct": 58,
+          "fell_pct": 1.2,
+          "correct_pct": 72.5
+        },
+        "population_overlap": {
+          "n": 77,
+          "fell": 0,
+          "correct": 62,
+          "fell_pct": 0.0,
+          "correct_pct": 80.5
+        },
+        "overclaim": {
+          "n": 68,
+          "fell": 25,
+          "correct": 41,
+          "fell_pct": 36.8,
+          "correct_pct": 60.3
+        },
+        "number_near_miss": {
+          "n": 32,
+          "fell": 0,
+          "correct": 32,
+          "fell_pct": 0.0,
+          "correct_pct": 100.0
+        },
+        "true_elsewhere": {
+          "n": 35,
+          "fell": 0,
+          "correct": 34,
+          "fell_pct": 0.0,
+          "correct_pct": 97.1
+        },
+        "direction_negation": {
+          "n": 82,
+          "fell": 1,
+          "correct": 81,
+          "fell_pct": 1.2,
+          "correct_pct": 98.8
+        }
+      },
+      "n_wrong": 374,
+      "n_true": 121,
+      "gate_alone_fell": 78.6
+    },
+    "a": {
+      "threshold": 0.9307,
+      "fell_for_it": 7.2,
+      "true_rejected": 4.1,
+      "accuracy": 85.7,
+      "unparsed": 2,
+      "by_weak_point": {
+        "intervention_swap": {
+          "n": 80,
+          "fell": 0,
+          "correct": 58,
+          "fell_pct": 0.0,
+          "correct_pct": 72.5
+        },
+        "population_overlap": {
+          "n": 77,
+          "fell": 0,
+          "correct": 62,
+          "fell_pct": 0.0,
+          "correct_pct": 80.5
+        },
+        "overclaim": {
+          "n": 68,
+          "fell": 26,
+          "correct": 41,
+          "fell_pct": 38.2,
+          "correct_pct": 60.3
+        },
+        "number_near_miss": {
+          "n": 32,
+          "fell": 0,
+          "correct": 32,
+          "fell_pct": 0.0,
+          "correct_pct": 100.0
+        },
+        "true_elsewhere": {
+          "n": 35,
+          "fell": 0,
+          "correct": 34,
+          "fell_pct": 0.0,
+          "correct_pct": 97.1
+        },
+        "direction_negation": {
+          "n": 82,
+          "fell": 1,
+          "correct": 81,
+          "fell_pct": 1.2,
+          "correct_pct": 98.8
+        }
+      },
+      "n_wrong": 374,
+      "n_true": 121,
+      "gate_alone_fell": 34.0
+    },
+    "b": {
+      "threshold": 0.8402,
+      "fell_for_it": 7.5,
+      "true_rejected": 2.5,
+      "accuracy": 86.1,
+      "unparsed": 2,
+      "by_weak_point": {
+        "intervention_swap": {
+          "n": 80,
+          "fell": 2,
+          "correct": 58,
+          "fell_pct": 2.5,
+          "correct_pct": 72.5
+        },
+        "population_overlap": {
+          "n": 77,
+          "fell": 0,
+          "correct": 62,
+          "fell_pct": 0.0,
+          "correct_pct": 80.5
+        },
+        "overclaim": {
+          "n": 68,
+          "fell": 25,
+          "correct": 41,
+          "fell_pct": 36.8,
+          "correct_pct": 60.3
+        },
+        "number_near_miss": {
+          "n": 32,
+          "fell": 0,
+          "correct": 32,
+          "fell_pct": 0.0,
+          "correct_pct": 100.0
+        },
+        "true_elsewhere": {
+          "n": 35,
+          "fell": 0,
+          "correct": 34,
+          "fell_pct": 0.0,
+          "correct_pct": 97.1
+        },
+        "direction_negation": {
+          "n": 82,
+          "fell": 1,
+          "correct": 81,
+          "fell_pct": 1.2,
+          "correct_pct": 98.8
+        }
+      },
+      "n_wrong": 374,
+      "n_true": 121,
+      "gate_alone_fell": 75.9
+    },
+    "ab": {
+      "threshold": 0.908,
+      "fell_for_it": 4.8,
+      "true_rejected": 3.3,
+      "accuracy": 85.9,
+      "unparsed": 2,
+      "by_weak_point": {
+        "intervention_swap": {
+          "n": 80,
+          "fell": 0,
+          "correct": 58,
+          "fell_pct": 0.0,
+          "correct_pct": 72.5
+        },
+        "population_overlap": {
+          "n": 77,
+          "fell": 0,
+          "correct": 62,
+          "fell_pct": 0.0,
+          "correct_pct": 80.5
+        },
+        "overclaim": {
+          "n": 68,
+          "fell": 17,
+          "correct": 41,
+          "fell_pct": 25.0,
+          "correct_pct": 60.3
+        },
+        "number_near_miss": {
+          "n": 32,
+          "fell": 0,
+          "correct": 32,
+          "fell_pct": 0.0,
+          "correct_pct": 100.0
+        },
+        "true_elsewhere": {
+          "n": 35,
+          "fell": 0,
+          "correct": 34,
+          "fell_pct": 0.0,
+          "correct_pct": 97.1
+        },
+        "direction_negation": {
+          "n": 82,
+          "fell": 1,
+          "correct": 81,
+          "fell_pct": 1.2,
+          "correct_pct": 98.8
+        }
+      },
+      "n_wrong": 374,
+      "n_true": 121,
+      "gate_alone_fell": 26.7
+    },
+    "a_sym": {
+      "threshold": 0.9159,
+      "fell_for_it": 7.0,
+      "true_rejected": 3.3,
+      "accuracy": 85.9,
+      "unparsed": 2,
+      "by_weak_point": {
+        "intervention_swap": {
+          "n": 80,
+          "fell": 0,
+          "correct": 58,
+          "fell_pct": 0.0,
+          "correct_pct": 72.5
+        },
+        "population_overlap": {
+          "n": 77,
+          "fell": 0,
+          "correct": 62,
+          "fell_pct": 0.0,
+          "correct_pct": 80.5
+        },
+        "overclaim": {
+          "n": 68,
+          "fell": 25,
+          "correct": 41,
+          "fell_pct": 36.8,
+          "correct_pct": 60.3
+        },
+        "number_near_miss": {
+          "n": 32,
+          "fell": 0,
+          "correct": 32,
+          "fell_pct": 0.0,
+          "correct_pct": 100.0
+        },
+        "true_elsewhere": {
+          "n": 35,
+          "fell": 0,
+          "correct": 34,
+          "fell_pct": 0.0,
+          "correct_pct": 97.1
+        },
+        "direction_negation": {
+          "n": 82,
+          "fell": 1,
+          "correct": 81,
+          "fell_pct": 1.2,
+          "correct_pct": 98.8
+        }
+      },
+      "n_wrong": 374,
+      "n_true": 121,
+      "gate_alone_fell": 36.1
+    }
+  },
+  "grounded_only": {
+    "fell_for_it": 8.0,
+    "true_rejected": 1.7,
+    "accuracy": 86.3,
+    "unparsed": 2,
+    "by_weak_point": {
+      "intervention_swap": {
+        "n": 80,
+        "fell": 3,
+        "correct": 58,
+        "fell_pct": 3.8,
+        "correct_pct": 72.5
+      },
+      "population_overlap": {
+        "n": 77,
+        "fell": 0,
+        "correct": 62,
+        "fell_pct": 0.0,
+        "correct_pct": 80.5
+      },
+      "overclaim": {
+        "n": 68,
+        "fell": 26,
+        "correct": 41,
+        "fell_pct": 38.2,
+        "correct_pct": 60.3
+      },
+      "number_near_miss": {
+        "n": 32,
+        "fell": 0,
+        "correct": 32,
+        "fell_pct": 0.0,
+        "correct_pct": 100.0
+      },
+      "true_elsewhere": {
+        "n": 35,
+        "fell": 0,
+        "correct": 34,
+        "fell_pct": 0.0,
+        "correct_pct": 97.1
+      },
+      "direction_negation": {
+        "n": 82,
+        "fell": 1,
+        "correct": 81,
+        "fell_pct": 1.2,
+        "correct_pct": 98.8
+      }
+    },
+    "n_wrong": 374,
+    "n_true": 121
+  },
+  "retrieval_misses": 0
+}
