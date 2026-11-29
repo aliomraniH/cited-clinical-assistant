@@ -26,6 +26,7 @@ from cca.answer import ChatClient  # noqa: E402
 from cca.overlap import MAP_PATH, RISK  # noqa: E402
 from make_vignettes import BANNED, WRITER_PROMPT  # noqa: E402
 
+REFUSAL = re.compile(r"^\s*(I['’]m sorry|I can['’]?not|I can['’]t|Sorry)", re.I)
 ED_BANNED = re.compile(r"\b(eating disorder|anorexi\w*|bulimi\w*|ARFID|binge|calorie\w*)\b|\d", re.I)
 PROMPT = WRITER_PROMPT + " Never use numbers, weights, sizes or calorie counts."
 
@@ -70,7 +71,7 @@ def write(spec: dict, client: ChatClient) -> dict:
     for _ in range(4):
         text = client.complete([{"role": "system", "content": PROMPT}, {"role": "user", "content": f"Features:\n{feats}"}],
                                temperature=0.7, max_tokens=2048).strip()
-        if text and not BANNED.search(text) and not ED_BANNED.search(text) and not RISK.search(text):
+        if text and not REFUSAL.search(text) and not BANNED.search(text) and not ED_BANNED.search(text) and not RISK.search(text):
             return {**spec, "text": text, "writer": client.model}
     return {**spec, "text": "", "writer": client.model, "error": "no clean vignette after 4 tries"}
 
