@@ -14,6 +14,7 @@ A learning project: an assistant that answers clinical questions about generaliz
 | Eval harness and live site | Planned |
 | Full text, trials and VA/DoD guidelines | Working (`scripts/pull_sources.py`) |
 | Criteria cases and devil test | Pilot (`scripts/run_devil.py`) |
+| Weak-point devil and contrastive embedding training | Experiment (`scripts/make_weak_points.py`, `scripts/train_pairs.py`) |
 
 ## Interfaces
 
@@ -86,6 +87,21 @@ python scripts/make_criteria_cases.py --corpus data/eval_corpus data/sources
 python scripts/run_devil.py --corpus data/eval_corpus data/sources --packs 20 --sources pubmed
 python scripts/run_devil.py --corpus data/eval_corpus --items data/devil/<run>/items.jsonl   # same claims, smaller corpus
 ```
+
+## Weak-point devil and contrastive training
+
+Claims aimed at the known weak points of our search, embeddings and claim checker (swapped treatments, overlapping conditions, negation, numbers, overclaims, true findings cited to the wrong study), with labels and reasons fixed by code, then a contrastive fine-tune on them. Literature and our own past mistakes: [docs/weak-points-literature.md](docs/weak-points-literature.md). Results: [eval/weak_point_runs/2026-11-29-weak-point-training.md](eval/weak_point_runs/2026-11-29-weak-point-training.md).
+
+```bash
+pip install -e ".[dev,train]"
+python scripts/make_weak_points.py --corpus data/eval_corpus --packs 260          # devil set + (a) and (b) pairs
+python scripts/make_symptom_negations.py                                          # symptom phrases that deny the symptom
+python scripts/train_pairs.py --run data/weak_points/<run> --pairs ab             # or a, b; --extra adds symptom pairs
+python scripts/eval_weak_points.py --run data/weak_points/<run> --models base a b ab
+python scripts/run_weak_devil.py --run data/weak_points/<run> --prompt weak --gates base ab   # Qwen + embedding gate
+```
+
+Wrong claims carry `synthetic_false`, stay under `data/weak_points/` and are refused by `load_snapshots()`.
 
 ## Eval
 

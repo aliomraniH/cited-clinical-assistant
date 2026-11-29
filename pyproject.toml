@@ -13,6 +13,8 @@ serve = ["mcp>=2.0", "fastapi>=0.110", "uvicorn>=0.29", "gradio>=5"]
 overlap = ["torch", "transformers>=4.40"]
 # PDF text for VA/DoD guidelines (scripts/pull_sources.py)
 sources = ["pypdf>=4"]
+# Contrastive fine-tune of embedding models on weak-point pairs (scripts/train_pairs.py)
+train = ["torch", "sentence-transformers>=3", "datasets", "accelerate"]
 
 [project.scripts]
 cca-mcp = "cca.interfaces.mcp_server:main"

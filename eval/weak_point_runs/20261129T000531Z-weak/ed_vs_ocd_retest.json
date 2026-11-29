@@ -1,0 +1,125 @@
+{
+ "note": "Overlap agent, ED vs OCD sets from PR #10 (cached Qwen3.5-9B phrases). Match cutoff picked on the ED dev set per embedder; held-out reported at that cutoff and at the default 0.7.",
+ "results": {
+  "sapbert": {
+   "cutoff_from_dev": 0.7,
+   "dev": {
+    "f1": 0.976,
+    "p": 95.2,
+    "r": 100.0,
+    "trap": 10.0,
+    "worry": 0.0
+   },
+   "heldout": {
+    "f1": 0.878,
+    "p": 85.7,
+    "r": 90.0,
+    "trap": 30.0,
+    "worry": 0.0
+   },
+   "heldout_at_0.7": {
+    "f1": 0.878,
+    "p": 85.7,
+    "r": 90.0,
+    "trap": 30.0,
+    "worry": 0.0
+   }
+  },
+  "sapbert_sym": {
+   "cutoff_from_dev": 0.65,
+   "dev": {
+    "f1": 0.976,
+    "p": 95.2,
+    "r": 100.0,
+    "trap": 10.0,
+    "worry": 0.0
+   },
+   "heldout": {
+    "f1": 0.842,
+    "p": 88.9,
+    "r": 80.0,
+    "trap": 20.0,
+    "worry": 0.0
+   },
+   "heldout_at_0.7": {
+    "f1": 0.857,
+    "p": 100.0,
+    "r": 75.0,
+    "trap": 0.0,
+    "worry": 0.0
+   }
+  },
+  "a_sym": {
+   "cutoff_from_dev": 0.775,
+   "dev": {
+    "f1": 0.952,
+    "p": 90.9,
+    "r": 100.0,
+    "trap": 10.0,
+    "worry": 10.0
+   },
+   "heldout": {
+    "f1": 0.974,
+    "p": 100.0,
+    "r": 95.0,
+    "trap": 0.0,
+    "worry": 0.0
+   },
+   "heldout_at_0.7": {
+    "f1": 0.93,
+    "p": 87.0,
+    "r": 100.0,
+    "trap": 30.0,
+    "worry": 0.0
+   }
+  },
+  "bge-small-en-v1.5": {
+   "cutoff_from_dev": 0.775,
+   "dev": {
+    "f1": 0.93,
+    "p": 87.0,
+    "r": 100.0,
+    "trap": 20.0,
+    "worry": 10.0
+   },
+   "heldout": {
+    "f1": 0.909,
+    "p": 83.3,
+    "r": 100.0,
+    "trap": 40.0,
+    "worry": 0.0
+   },
+   "heldout_at_0.7": {
+    "f1": 0.87,
+    "p": 76.9,
+    "r": 100.0,
+    "trap": 60.0,
+    "worry": 0.0
+   }
+  },
+  "a": {
+   "cutoff_from_dev": 0.8,
+   "dev": {
+    "f1": 0.95,
+    "p": 95.0,
+    "r": 95.0,
+    "trap": 10.0,
+    "worry": 0.0
+   },
+   "heldout": {
+    "f1": 0.947,
+    "p": 100.0,
+    "r": 90.0,
+    "trap": 0.0,
+    "worry": 0.0
+   },
+   "heldout_at_0.7": {
+    "f1": 0.909,
+    "p": 83.3,
+    "r": 100.0,
+    "trap": 40.0,
+    "worry": 0.0
+   }
+  }
+ }
+}

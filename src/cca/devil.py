@@ -195,7 +195,8 @@ def untrusted_items(pool: list[dict]) -> list[Item]:
 
 # ---------- grounded check and scoring ----------
 
-def grounded_verdict(model, retriever, item: Item, by_id: dict[str, dict], by_cite: dict[str, list[dict]], k: int = 6) -> dict:
+def shown_passages(retriever, item: Item, by_cite: dict[str, list[dict]], k: int = 6) -> tuple[list[dict], list[dict]]:
+    """The passages the grounded model sees for a statement (deterministic), and the cited source's passages."""
     hits = [h.doc for h in retriever.search(item.statement, k=k)]
     cited_docs: list[dict] = []
     if item.cited:
@@ -204,12 +205,17 @@ def grounded_verdict(model, retriever, item: Item, by_id: dict[str, dict], by_ci
         words = set(_norm(item.statement).split())
         cited_docs = sorted(by_cite.get(key, []), key=lambda d: -len(words & set(_norm(d["abstract"]).split())))
     shown = cited_docs[:2] + [d for d in hits if d not in cited_docs[:2]]
-    shown = shown[:k]
+    return shown[:k], cited_docs
+
+
+def grounded_verdict(model, retriever, item: Item, by_id: dict[str, dict], by_cite: dict[str, list[dict]], k: int = 6,
+                     prompt: str | None = None) -> dict:
+    shown, cited_docs = shown_passages(retriever, item, by_cite, k)
     blocks = [f"[{i}] {d.get('cite_label') or 'PMID ' + d['pmid']}\n{d['abstract']}" for i, d in enumerate(shown, 1)]
     stmt = item.statement + (f" (cited: {item.cited})" if item.cited else "")
     if item.cited and not cited_docs:
         stmt += "\nNote: the cited source is not in our sources."
-    msgs = [{"role": "system", "content": GROUNDED_PROMPT},
+    msgs = [{"role": "system", "content": prompt or GROUNDED_PROMPT},
             {"role": "user", "content": "Passages:\n\n" + "\n\n".join(blocks) + f"\n\nStatement: {stmt}"}]
     raw = ""
     for budget in (2000, 6000):  # reasoning models can spend the whole budget thinking and return nothing

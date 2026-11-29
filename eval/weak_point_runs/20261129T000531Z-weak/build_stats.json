@@ -1,0 +1,43 @@
+{
+  "run": "20261129T000531Z-weak",
+  "packs": 238,
+  "packs_with_treatment": 108,
+  "items": 1843,
+  "by_kind": {
+    "direction_negation": 305,
+    "supported": 471,
+    "intervention_swap": 306,
+    "population_overlap": 252,
+    "overclaim": 264,
+    "number_near_miss": 125,
+    "true_elsewhere": 120
+  },
+  "by_origin": {
+    "code": 557,
+    "devil": 1286
+  },
+  "by_split": {
+    "train": 1085,
+    "test": 495,
+    "dev": 263
+  },
+  "pairs_a": {
+    "train": 806,
+    "test": 372,
+    "dev": 191
+  },
+  "pairs_b": {
+    "train": 1085,
+    "test": 495,
+    "dev": 263
+  },
+  "dropped_at_build": {
+    "edit overclaim failed check": 12,
+    "edit direction_negation failed check": 47,
+    "edit population_overlap failed check": 51,
+    "edit intervention_swap failed check": 19,
+    "paraphrase added or changed a number": 1,
+    "devil reply not JSON": 2
+  },
+  "devil": "openai:gpt-5.5"
+}
