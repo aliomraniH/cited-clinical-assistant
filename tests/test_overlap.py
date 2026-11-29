@@ -48,3 +48,9 @@ def test_eating_disorder_is_consider_not_core():
     r = agent().analyze("has to eat foods in a certain order; terrified of gaining weight; checks how clothes fit many times a day")
     assert "eating_disorder" in r.consider and "eating_disorder" not in r.alert_conditions
     assert r.top != "eating_disorder"
+
+
+def test_consider_needs_a_specific_symptom():
+    # food rituals and reassurance are shared with OCD; alone they must not suggest ED
+    r = agent().analyze("rigid food rules or eating rituals; asking for reassurance again and again; fear of contamination or germs")
+    assert "eating_disorder" not in r.consider

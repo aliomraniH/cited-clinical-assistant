@@ -1,0 +1,71 @@
+{
+  "run_id": "20261129T000731Z-ed-Qwen3.5-9B-sapbert",
+  "extractor": "Qwen/Qwen3.5-9B",
+  "embedder": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+  "params": {
+    "cutoff": 0.7,
+    "min_score": 0.3,
+    "margin": 0.35,
+    "consider_min": 0.25,
+    "cap": 6.0,
+    "consider_needs_specific": true
+  },
+  "result": {
+    "ed_precision_pct": 85.7,
+    "ed_recall_pct": 90.0,
+    "ed_f1": 0.878,
+    "by_kind": {
+      "ed_single": {
+        "ed_suggested": 100.0,
+        "ocd_top": 10.0,
+        "alert": 0.0,
+        "n": 10
+      },
+      "ed_ocd": {
+        "ed_suggested": 80.0,
+        "ocd_top": 30.0,
+        "alert": 10.0,
+        "n": 10
+      },
+      "ocd_food_trap": {
+        "ed_suggested": 30.0,
+        "ocd_top": 70.0,
+        "alert": 10.0,
+        "n": 10
+      },
+      "gad_reassure_trap": {
+        "ed_suggested": 0.0,
+        "ocd_top": 0.0,
+        "alert": 0.0,
+        "n": 10
+      }
+    }
+  },
+  "consider_min_sweep": {
+    "0.15": {
+      "ed_precision_pct": 86.4,
+      "ed_recall_pct": 95.0,
+      "ed_f1": 0.905
+    },
+    "0.2": {
+      "ed_precision_pct": 86.4,
+      "ed_recall_pct": 95.0,
+      "ed_f1": 0.905
+    },
+    "0.25": {
+      "ed_precision_pct": 85.7,
+      "ed_recall_pct": 90.0,
+      "ed_f1": 0.878
+    },
+    "0.3": {
+      "ed_precision_pct": 83.3,
+      "ed_recall_pct": 75.0,
+      "ed_f1": 0.789
+    },
+    "0.35": {
+      "ed_precision_pct": 83.3,
+      "ed_recall_pct": 75.0,
+      "ed_f1": 0.789
+    }
+  }
+}
