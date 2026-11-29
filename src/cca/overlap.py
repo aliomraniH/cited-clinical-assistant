@@ -102,6 +102,7 @@ class Match:
     phrase: str
     symptom: str | None
     similarity: float
+    nearest: str | None = None   # best symptom even when under the cutoff
 
 
 @dataclass
@@ -119,6 +120,7 @@ class OverlapResult:
     questions: list[str] = field(default_factory=list)
     consider: list[str] = field(default_factory=list)
     top: str | None = None
+    pair: dict = field(default_factory=dict)  # eating disorder / OCD resolver, see pair.py
     latency_s: float = 0.0
 
     def to_dict(self) -> dict:
@@ -133,10 +135,13 @@ class Params:
     consider_min: float = 0.25
     cap: float | None = 6.0   # denominator cap, so conditions with long symptom lists are not penalised
     consider_needs_specific: bool = True  # a 'consider' condition needs one symptom specific to it, not only shared ones
+    pair_cutoff: float = 0.62  # similarity a phrase needs to count as ED/OCD evidence in the pair resolver
 
 
 class OverlapAgent:
-    def __init__(self, embedder, symptom_map: dict | None = None, params: Params | None = None, extractor=None):
+    def __init__(self, embedder, symptom_map: dict | None = None, params: Params | None = None, extractor=None,
+                 pair_resolver: bool = True):
+        self.pair_resolver = pair_resolver
         self.map = symptom_map or json.loads(MAP_PATH.read_text())
         self.params = params or Params()
         self.embedder = embedder
@@ -169,7 +174,7 @@ class OverlapAgent:
         for i, p in enumerate(phrases):
             j = int(np.argmax(sims[i]))
             sim = float(sims[i, j])
-            out.append(Match(p, self._owners[j] if sim >= self.params.cutoff else None, round(sim, 3)))
+            out.append(Match(p, self._owners[j] if sim >= self.params.cutoff else None, round(sim, 3), self._owners[j]))
         return out
 
     def score(self, matches: list[Match]) -> dict[str, float]:
@@ -219,5 +224,12 @@ class OverlapAgent:
             names = " and ".join(self.conditions[c]["label"] for c in res.alert_conditions)
             res.message = (f"These symptoms fit {names} about equally, and these conditions often co-occur. "
                            "Consider asking about the distinguishing features below. This is not a diagnosis.")
+        if self.pair_resolver and ({"ocd", "eating_disorder"} <= set(self.conditions)):
+            from .pair import negated_phrase, resolve
+            # the resolver looks a little further than the scorer (pair_cutoff), so one
+            # weaker mention of the second condition is still surfaced as check_also
+            kept = {m.nearest for m in res.matches
+                    if m.nearest and m.similarity >= p.pair_cutoff and not negated_phrase(m.phrase)}
+            res.pair = resolve(text, kept).to_dict()
         res.latency_s = round(time.monotonic() - t0, 3)
         return res

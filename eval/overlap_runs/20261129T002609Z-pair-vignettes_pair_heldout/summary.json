@@ -1,0 +1,33 @@
+{
+  "run_id": "20261129T002609Z-pair-vignettes_pair_heldout",
+  "vignettes": "eval/vignettes_pair_heldout.jsonl",
+  "params": {
+    "cutoff": 0.7,
+    "min_score": 0.3,
+    "margin": 0.35,
+    "consider_min": 0.25,
+    "cap": 6.0,
+    "consider_needs_specific": true,
+    "pair_cutoff": 0.62
+  },
+  "before": {
+    "primary_correct_pct": 84.4,
+    "both_conditions_surfaced_pct": 33.3,
+    "both_labelled_both_pct": 37.5,
+    "ocd_missed_pct": 50.0,
+    "ed_missed_pct": 6.2,
+    "ed_flagged_on_ocd_primary_pct": 0.0,
+    "body_image_boundary_flag_pct": 0.0,
+    "ed_flagged_on_body_image_pct": 25.0
+  },
+  "after": {
+    "primary_correct_pct": 100.0,
+    "both_conditions_surfaced_pct": 91.7,
+    "both_labelled_both_pct": 100.0,
+    "ocd_missed_pct": 6.2,
+    "ed_missed_pct": 0.0,
+    "ed_flagged_on_ocd_primary_pct": 25.0,
+    "body_image_boundary_flag_pct": 100.0,
+    "ed_flagged_on_body_image_pct": 0.0
+  }
+}
