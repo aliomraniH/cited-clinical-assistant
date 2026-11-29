@@ -5,3 +5,4 @@ __pycache__/
 # Snapshots hold PubMed abstracts, which may carry publisher copyright: keep them out of git.
 data/
 results/
+*.egg-info/
