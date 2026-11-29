@@ -132,6 +132,7 @@ class Params:
     margin: float = 0.35      # alert when second/top score ratio >= 1 - margin
     consider_min: float = 0.25
     cap: float | None = 6.0   # denominator cap, so conditions with long symptom lists are not penalised
+    consider_needs_specific: bool = True  # a 'consider' condition needs one symptom specific to it, not only shared ones
 
 
 class OverlapAgent:
@@ -202,8 +203,10 @@ class OverlapAgent:
         if sb >= p.min_score and sa > 0 and sb / sa >= 1 - p.margin:
             res.alert = True
             res.alert_conditions = [c for c in core if res.scores[c] >= p.min_score and res.scores[c] / sa >= 1 - p.margin]
-        res.consider = [c for c, v in self.conditions.items() if not v["core"] and res.scores[c] >= p.consider_min]
         matched = {m.symptom for m in res.matches if m.symptom}
+        specific = {c for s in matched for c in self.symptoms[s]["conditions"] if len(self.symptoms[s]["conditions"]) == 1}
+        res.consider = [c for c, v in self.conditions.items() if not v["core"] and res.scores[c] >= p.consider_min
+                        and (not p.consider_needs_specific or c in specific)]
         flagged = set(res.alert_conditions) | set(res.consider)
         res.shared_symptoms = sorted(s for s in matched if len(set(self.symptoms[s]["conditions"]) & flagged) >= 2)
         dist = self.map.get("distinguishing", {})
