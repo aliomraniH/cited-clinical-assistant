@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 
 import requests
 
+from .claimcheck import numbers
 from .index import Hit
 
 ABSTAIN_TOKEN = "INSUFFICIENT_EVIDENCE"
@@ -58,6 +59,7 @@ class Answer:
             "cited_sentence_rate": round(cited / n, 3) if n else None,
             "invalid_citations": invalid,
             "distinct_sources_cited": len(set(self.cited_pmids())),
+            "numbers_not_in_source": sum(1 for i in self.issues if i.startswith("number not in cited passage")),
         }
 
 
@@ -99,6 +101,12 @@ def parse_answer(question: str, raw: str, hits: list[Hit], model: str | None = N
         bad = [n for n in nums if not 0 < n <= len(sources)]
         if bad:
             issues.append(f"citation to missing passage {bad}: {chunk[:80]}")
+        good = [n for n in nums if 0 < n <= len(sources)]
+        if good:  # every number in the sentence must appear in a passage it cites
+            cited_text = " ".join(f"{hits[n - 1].doc.get('title', '')} {hits[n - 1].doc.get('abstract', '')}" for n in good)
+            missing = sorted(numbers(_CITE.sub(" ", chunk)) - numbers(cited_text))
+            if missing:
+                issues.append(f"number not in cited passage {missing}: {chunk[:80]}")
     return Answer(question, text, False, sentences, sources, issues, model)
 
 

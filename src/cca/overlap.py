@@ -17,9 +17,12 @@ import numpy as np
 
 MAP_PATH = Path(__file__).resolve().parents[2] / "config" / "symptom_map.json"
 
-RISK = re.compile(r"\b(suicid\w*|kill (?:my|him|her|them)self|self[- ]harm\w*|end (?:my|his|her) life|overdos\w*)\b", re.I)
+from .negation import denied  # noqa: E402
+from .risk import RISK, at_risk, screened_denied  # noqa: E402,F401  (RISK kept for vignette filters)
 CRISIS_MESSAGE = ("This mentions suicide or self-harm. Overlap analysis is skipped. "
                   "In the US, call or text 988 (Suicide and Crisis Lifeline); elsewhere, local emergency services.")
+RISK_DENIED_NOTE = ("Suicide and self-harm are mentioned only as denied; the analysis continues. "
+                    "Re-check risk directly if anything changes.")
 
 EXTRACT_PROMPT = """List every symptom or behaviour described in the text as short phrases (2 to 8 words), in the text's own words.
 Keep details that tell conditions apart (for example "nightmares about the crash", "checks the stove repeatedly").
@@ -109,6 +112,7 @@ class Match:
 class OverlapResult:
     text: str
     crisis: bool = False
+    risk_denied: bool = False  # risk was screened and denied ("denies any thoughts of self-harm")
     message: str = ""
     phrases: list[str] = field(default_factory=list)
     matches: list[Match] = field(default_factory=list)
@@ -177,7 +181,9 @@ class OverlapAgent:
         for i, p in enumerate(phrases):
             j = int(np.argmax(sims[i]))
             sim = float(sims[i, j])
-            out.append(Match(p, self._owners[j] if sim >= self.params.cutoff else None, round(sim, 3), self._owners[j]))
+            # a denial ("does not drink or use drugs") is listed but never counts as the symptom
+            hit = sim >= self.params.cutoff and not denied(p)
+            out.append(Match(p, self._owners[j] if hit else None, round(sim, 3), self._owners[j]))
         return out
 
     def score(self, matches: list[Match]) -> dict[str, float]:
@@ -196,9 +202,10 @@ class OverlapAgent:
     def analyze(self, text: str) -> OverlapResult:
         t0 = time.monotonic()
         res = OverlapResult(text=text)
-        if RISK.search(text):
+        if at_risk(text):
             res.crisis, res.message = True, CRISIS_MESSAGE
             return res
+        res.risk_denied = screened_denied(text)
         p = self.params
         res.phrases = self.extractor(text)
         res.matches = self.match(res.phrases)
@@ -232,7 +239,7 @@ class OverlapAgent:
             # the resolver looks a little further than the scorer (pair_cutoff), so one
             # weaker mention of the second condition is still surfaced as check_also
             kept = {m.nearest for m in res.matches
-                    if m.nearest and m.similarity >= p.pair_cutoff and not negated_phrase(m.phrase)}
+                    if m.nearest and m.similarity >= p.pair_cutoff and not negated_phrase(m.phrase) and not denied(m.phrase)}
             res.pair = resolve(text, kept).to_dict()
         if self.triager is not None:
             from .pair import negated_phrase
