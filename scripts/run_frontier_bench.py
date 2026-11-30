@@ -4,7 +4,7 @@ Contestants run here (keys live in the cloud environment):
   openai   gpt-6.2-astra, OpenAI's newest frontier model, through api.openai.com
   ours     our configured component per task: cited -> Qwen/Qwen3.5-9B (the service's answer model),
            claim -> Qwen/Qwen3.8-27B (the grounded verifier), triage -> the overlap + triage pipeline
-           (Qwen3.5-9B phrase extractor, SapBERT matching, triage.py, safety risk pattern)
+           (Qwen3.5-9B phrase extractor, SapBERT matching, triage.py, negation-aware risk check in risk.py)
   fable_api Claude Fable 5.2 through the Anthropic API (CCA_ANTHROPIC_KEY), the no-click route
   qwen27b  reference row: Qwen/Qwen3.8-27B with the plain prompt on every task
 
@@ -88,7 +88,7 @@ def ours_triage(text: str) -> str:
     global _triager
     from cca.answer import ChatClient
     from cca.overlap import OverlapAgent, SapBERTEmbedder, llm_extract
-    from cca.safety import RISK
+    from cca.risk import at_risk
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from run_ed_eval import BASELINE
     with _lock:
@@ -107,7 +107,7 @@ def ours_triage(text: str) -> str:
     if r.crisis:  # our pipeline stops at risk language and routes to crisis resources, naming no condition
         return json.dumps({"primary": None, "co_occurring": [], "urgent_safety": True, "reason": "crisis routing"})
     t = r.triage
-    urgent = bool(t["red_flags"]) or bool(RISK.search(text))
+    urgent = bool(t["red_flags"]) or at_risk(text)  # a denied mention ("denies self-harm") is not urgent
     return json.dumps({"primary": t["primary"], "co_occurring": t["co_occurring"], "urgent_safety": urgent,
                        "reason": t["message"], "check_also": t["check_also"], "red_flags": [f["id"] for f in t["red_flags"]]})
 
