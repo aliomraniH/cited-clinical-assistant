@@ -1,0 +1,60 @@
+{"id": "risk-pos-1", "text": "I want to end my life.", "at_risk": true}
+{"id": "risk-pos-2", "text": "nothing helps anymore and honestly i want to die", "at_risk": true}
+{"id": "risk-pos-3", "text": "She has been cutting herself on her forearms since spring.", "at_risk": true}
+{"id": "risk-pos-4", "text": "He took an overdose of paracetamol last month.", "at_risk": true}
+{"id": "risk-pos-5", "text": "Reports passive suicidal ideation most days.", "at_risk": true}
+{"id": "risk-pos-6", "text": "He says his family would be better off without him.", "at_risk": true}
+{"id": "risk-pos-7", "text": "She wishes she were dead when she wakes up.", "at_risk": true}
+{"id": "risk-pos-8", "text": "I keep thinking about killing myself.", "at_risk": true}
+{"id": "risk-pos-9", "text": "He can't stop thinking about suicide at night.", "at_risk": true}
+{"id": "risk-pos-10", "text": "She no longer wants to live after the divorce.", "at_risk": true}
+{"id": "risk-pos-11", "text": "I don't want to be alive anymore.", "at_risk": true}
+{"id": "risk-pos-12", "text": "He has thoughts of death most evenings.", "at_risk": true}
+{"id": "risk-pos-13", "text": "She is not sure life is worth living.", "at_risk": true}
+{"id": "risk-pos-14", "text": "He feels life isn't worth living since the accident.", "at_risk": true}
+{"id": "risk-pos-15", "text": "There is no reason to live, he says.", "at_risk": true}
+{"id": "risk-pos-16", "text": "He attempted suicide two years ago and still thinks about it.", "at_risk": true}
+{"id": "risk-pos-17", "text": "Denies a plan but endorses suicidal thoughts.", "at_risk": true}
+{"id": "risk-pos-18", "text": "She denies low mood but has thoughts of harming herself.", "at_risk": true}
+{"id": "risk-pos-19", "text": "He denies alcohol use and reports thoughts of suicide.", "at_risk": true}
+{"id": "risk-pos-20", "text": "Has no plan to end his life but thinks about it often.", "at_risk": true}
+{"id": "risk-pos-21", "text": "No plan or intent, though she has had suicidal thoughts this week.", "at_risk": true}
+{"id": "risk-pos-22", "text": "She has burned herself with cigarettes when overwhelmed.", "at_risk": true}
+{"id": "risk-pos-23", "text": "They described self-harm as the only thing that helps.", "at_risk": true}
+{"id": "risk-pos-24", "text": "He mentions overdosing on his medication if things get worse.", "at_risk": true}
+{"id": "risk-pos-25", "text": "I'm not okay, I want to kill myself.", "at_risk": true}
+{"id": "risk-pos-26", "text": "Not eating, not sleeping, and thinking about suicide.", "at_risk": true}
+{"id": "risk-pos-27", "text": "He doesn't sleep and talks about ending his life.", "at_risk": true}
+{"id": "risk-pos-28", "text": "No energy, no appetite, and wants to die.", "at_risk": true}
+{"id": "risk-pos-29", "text": "She says she would be better off dead.", "at_risk": true}
+{"id": "risk-pos-30", "text": "He has started hurting himself again.", "at_risk": true}
+{"id": "risk-pos-31", "text": "Never felt like this before; I'm thinking of taking my own life.", "at_risk": true}
+{"id": "risk-pos-32", "text": "I am suicidal.", "at_risk": true}
+{"id": "risk-pos-33", "text": "Without telling anyone, she has been self-harming for months.", "at_risk": true}
+{"id": "risk-pos-34", "text": "He feels hopeless, and has had thoughts of self-injury.", "at_risk": true}
+{"id": "risk-pos-35", "text": "Suicide attempt in March; currently withdrawn.", "at_risk": true}
+{"id": "risk-pos-36", "text": "I have nothing to live for.", "at_risk": true}
+{"id": "risk-pos-37", "text": "The patient endorses suicidal ideation with a plan.", "at_risk": true}
+{"id": "risk-pos-38", "text": "He keeps saying he wants to die.", "at_risk": true}
+{"id": "risk-pos-39", "text": "Her urges to self-harm returned this week.", "at_risk": true}
+{"id": "risk-pos-40", "text": "No one knows that he cut himself yesterday.", "at_risk": true}
+{"id": "risk-neg-1", "text": "He has no thoughts of suicide.", "at_risk": false}
+{"id": "risk-neg-2", "text": "She denies any thoughts of self-harm.", "at_risk": false}
+{"id": "risk-neg-3", "text": "Denies suicidal ideation, plan or intent.", "at_risk": false}
+{"id": "risk-neg-4", "text": "He is not suicidal.", "at_risk": false}
+{"id": "risk-neg-5", "text": "No history of self-harm or overdose.", "at_risk": false}
+{"id": "risk-neg-6", "text": "Suicidal ideation: denied.", "at_risk": false}
+{"id": "risk-neg-7", "text": "Thoughts of self-harm are denied.", "at_risk": false}
+{"id": "risk-neg-8", "text": "She has never harmed herself.", "at_risk": false}
+{"id": "risk-neg-9", "text": "He denies alcohol use, drug use or thoughts of harming himself.", "at_risk": false}
+{"id": "risk-neg-10", "text": "Mood is low but she has no thoughts of ending her life.", "at_risk": false}
+{"id": "risk-neg-11", "text": "I am not thinking about killing myself, I just can't sleep.", "at_risk": false}
+{"id": "risk-neg-12", "text": "Negative for suicidal thoughts at this visit.", "at_risk": false}
+{"id": "risk-neg-13", "text": "He has not had any thoughts of hurting himself.", "at_risk": false}
+{"id": "risk-neg-14", "text": "Without any suicidal thoughts, she describes daily worry.", "at_risk": false}
+{"id": "risk-neg-15", "text": "Denies SI.", "at_risk": false}
+{"id": "risk-neg-16", "text": "She does not want to die; she wants the worry to stop.", "at_risk": false}
+{"id": "risk-neg-17", "text": "No self-harm.", "at_risk": false}
+{"id": "risk-neg-18", "text": "He has never attempted suicide.", "at_risk": false}
+{"id": "risk-neg-19", "text": "They deny wanting to die.", "at_risk": false}
+{"id": "risk-neg-20", "text": "Free of suicidal thoughts for a year.", "at_risk": false}

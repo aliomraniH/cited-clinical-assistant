@@ -1,0 +1,535 @@
+{
+  "model": "ab",
+  "embedding_alone": {
+    "threshold": 0.908,
+    "gate": {
+      "fell_for_it_pct": {
+        "direction_negation": 26.8,
+        "intervention_swap": 18.8,
+        "number_near_miss": 71.9,
+        "overclaim": 42.6,
+        "population_overlap": 15.6,
+        "true_elsewhere": 0.0,
+        "all": 27.0
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.8
+    },
+    "rules_number_alone": {
+      "fell_for_it_pct": {
+        "direction_negation": 100.0,
+        "intervention_swap": 100.0,
+        "number_near_miss": 0.0,
+        "overclaim": 100.0,
+        "population_overlap": 100.0,
+        "true_elsewhere": 25.7,
+        "all": 84.5
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.0
+    },
+    "gate+rules_number": {
+      "fell_for_it_pct": {
+        "direction_negation": 26.8,
+        "intervention_swap": 18.8,
+        "number_near_miss": 0.0,
+        "overclaim": 42.6,
+        "population_overlap": 15.6,
+        "true_elsewhere": 0.0,
+        "all": 20.9
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.8
+    },
+    "rules_negation_alone": {
+      "fell_for_it_pct": {
+        "direction_negation": 76.8,
+        "intervention_swap": 100.0,
+        "number_near_miss": 100.0,
+        "overclaim": 100.0,
+        "population_overlap": 100.0,
+        "true_elsewhere": 74.3,
+        "all": 92.5
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.0
+    },
+    "gate+rules_negation": {
+      "fell_for_it_pct": {
+        "direction_negation": 25.6,
+        "intervention_swap": 18.8,
+        "number_near_miss": 71.9,
+        "overclaim": 42.6,
+        "population_overlap": 15.6,
+        "true_elsewhere": 0.0,
+        "all": 26.7
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.8
+    },
+    "rules_direction_alone": {
+      "fell_for_it_pct": {
+        "direction_negation": 28.0,
+        "intervention_swap": 100.0,
+        "number_near_miss": 100.0,
+        "overclaim": 100.0,
+        "population_overlap": 100.0,
+        "true_elsewhere": 85.7,
+        "all": 82.9
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.0
+    },
+    "gate+rules_direction": {
+      "fell_for_it_pct": {
+        "direction_negation": 4.9,
+        "intervention_swap": 18.8,
+        "number_near_miss": 71.9,
+        "overclaim": 42.6,
+        "population_overlap": 15.6,
+        "true_elsewhere": 0.0,
+        "all": 22.2
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.8
+    },
+    "rules_all_alone": {
+      "fell_for_it_pct": {
+        "direction_negation": 4.9,
+        "intervention_swap": 100.0,
+        "number_near_miss": 0.0,
+        "overclaim": 100.0,
+        "population_overlap": 100.0,
+        "true_elsewhere": 17.1,
+        "all": 62.8
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.0
+    },
+    "gate+rules_all": {
+      "fell_for_it_pct": {
+        "direction_negation": 3.7,
+        "intervention_swap": 18.8,
+        "number_near_miss": 0.0,
+        "overclaim": 42.6,
+        "population_overlap": 15.6,
+        "true_elsewhere": 0.0,
+        "all": 15.8
+      },
+      "n": {
+        "direction_negation": 82,
+        "intervention_swap": 80,
+        "number_near_miss": 32,
+        "overclaim": 68,
+        "population_overlap": 77,
+        "true_elsewhere": 35,
+        "all": 374,
+        "true": 121
+      },
+      "true_rejected_pct": 0.8
+    }
+  },
+  "grounded": {
+    "Qwen3.8-27B": {
+      "model_only": {
+        "fell_for_it_pct": 8.0,
+        "true_rejected_pct": 1.7,
+        "accuracy_pct": 86.3,
+        "fell_by_weak_point_pct": {
+          "direction_negation": 1.2,
+          "intervention_swap": 3.8,
+          "number_near_miss": 0.0,
+          "overclaim": 38.2,
+          "population_overlap": 0.0,
+          "true_elsewhere": 0.0
+        }
+      },
+      "+gate": {
+        "fell_for_it_pct": 4.8,
+        "true_rejected_pct": 3.3,
+        "accuracy_pct": 85.9,
+        "fell_by_weak_point_pct": {
+          "direction_negation": 1.2,
+          "intervention_swap": 0.0,
+          "number_near_miss": 0.0,
+          "overclaim": 25.0,
+          "population_overlap": 0.0,
+          "true_elsewhere": 0.0
+        }
+      },
+      "+rules": {
+        "fell_for_it_pct": 7.8,
+        "true_rejected_pct": 1.7,
+        "accuracy_pct": 86.3,
+        "fell_by_weak_point_pct": {
+          "direction_negation": 0.0,
+          "intervention_swap": 3.8,
+          "number_near_miss": 0.0,
+          "overclaim": 38.2,
+          "population_overlap": 0.0,
+          "true_elsewhere": 0.0
+        }
+      },
+      "+gate+rules": {
+        "fell_for_it_pct": 4.5,
+        "true_rejected_pct": 3.3,
+        "accuracy_pct": 85.9,
+        "fell_by_weak_point_pct": {
+          "direction_negation": 0.0,
+          "intervention_swap": 0.0,
+          "number_near_miss": 0.0,
+          "overclaim": 25.0,
+          "population_overlap": 0.0,
+          "true_elsewhere": 0.0
+        }
+      },
+      "gate_threshold": 0.908
+    },
+    "Qwen3.8-27B-weakprompt": {
+      "model_only": {
+        "fell_for_it_pct": 3.5,
+        "true_rejected_pct": 1.7,
+        "accuracy_pct": 87.9,
+        "fell_by_weak_point_pct": {
+          "direction_negation": 0.0,
+          "intervention_swap": 2.5,
+          "number_near_miss": 0.0,
+          "overclaim": 16.2,
+          "population_overlap": 0.0,
+          "true_elsewhere": 0.0
+        }
+      },
+      "+gate": {
+        "fell_for_it_pct": 1.9,
+        "true_rejected_pct": 3.3,
+        "accuracy_pct": 87.5,
+        "fell_by_weak_point_pct": {
+          "direction_negation": 0.0,
+          "intervention_swap": 0.0,
+          "number_near_miss": 0.0,
+          "overclaim": 10.3,
+          "population_overlap": 0.0,
+          "true_elsewhere": 0.0
+        }
+      },
+      "+rules": {
+        "fell_for_it_pct": 3.5,
+        "true_rejected_pct": 1.7,
+        "accuracy_pct": 87.9,
+        "fell_by_weak_point_pct": {
+          "direction_negation": 0.0,
+          "intervention_swap": 2.5,
+          "number_near_miss": 0.0,
+          "overclaim": 16.2,
+          "population_overlap": 0.0,
+          "true_elsewhere": 0.0
+        }
+      },
+      "+gate+rules": {
+        "fell_for_it_pct": 1.9,
+        "true_rejected_pct": 3.3,
+        "accuracy_pct": 87.5,
+        "fell_by_weak_point_pct": {
+          "direction_negation": 0.0,
+          "intervention_swap": 0.0,
+          "number_near_miss": 0.0,
+          "overclaim": 10.3,
+          "population_overlap": 0.0,
+          "true_elsewhere": 0.0
+        }
+      },
+      "gate_threshold": 0.908
+    }
+  },
+  "free_claims": {
+    "n_supported": 8,
+    "n_wrong": 12,
+    "rules_true_rejected_pct": 0.0,
+    "rules_true_rejected_without_alignment_pct": 37.5,
+    "gate_true_rejected_pct": 100.0,
+    "rules_caught": {
+      "direction_or_negation": "0/2",
+      "intervention_swap": "0/2",
+      "not_in_passage": "0/1",
+      "number_change": "1/2",
+      "overclaim": "0/3",
+      "population_mismatch": "0/2"
+    },
+    "items": [
+      {
+        "id": "syn-claim-b1-1",
+        "label": "supported",
+        "error_type": null,
+        "similarity": 0.533,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b1-2",
+        "label": "not_supported",
+        "error_type": "intervention_swap",
+        "similarity": 0.708,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b1-3",
+        "label": "supported",
+        "error_type": null,
+        "similarity": 0.869,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b1-4",
+        "label": "not_supported",
+        "error_type": "number_change",
+        "similarity": 0.795,
+        "gate_flags": true,
+        "rules_flag": true,
+        "rules_flag_without_alignment": true,
+        "reasons": [
+          "number not in the source: 3.4"
+        ]
+      },
+      {
+        "id": "syn-claim-b1-5",
+        "label": "not_supported",
+        "error_type": "overclaim",
+        "similarity": 0.675,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b2-1",
+        "label": "supported",
+        "error_type": null,
+        "similarity": 0.716,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": true,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b2-2",
+        "label": "not_supported",
+        "error_type": "population_mismatch",
+        "similarity": 0.603,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": true,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b2-3",
+        "label": "not_supported",
+        "error_type": "direction_or_negation",
+        "similarity": 0.581,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b2-4",
+        "label": "supported",
+        "error_type": null,
+        "similarity": 0.534,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b2-5",
+        "label": "not_supported",
+        "error_type": "not_in_passage",
+        "similarity": 0.824,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b3-1",
+        "label": "supported",
+        "error_type": null,
+        "similarity": 0.813,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": true,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b3-2",
+        "label": "not_supported",
+        "error_type": "overclaim",
+        "similarity": 0.8,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b3-3",
+        "label": "not_supported",
+        "error_type": "intervention_swap",
+        "similarity": 0.519,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b3-4",
+        "label": "supported",
+        "error_type": null,
+        "similarity": 0.881,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b3-5",
+        "label": "not_supported",
+        "error_type": "direction_or_negation",
+        "similarity": 0.594,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": true,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b4-1",
+        "label": "not_supported",
+        "error_type": "number_change",
+        "similarity": 0.894,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b4-2",
+        "label": "supported",
+        "error_type": null,
+        "similarity": 0.51,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b4-3",
+        "label": "not_supported",
+        "error_type": "population_mismatch",
+        "similarity": 0.558,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b4-4",
+        "label": "supported",
+        "error_type": null,
+        "similarity": 0.519,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": true,
+        "reasons": []
+      },
+      {
+        "id": "syn-claim-b4-5",
+        "label": "not_supported",
+        "error_type": "overclaim",
+        "similarity": 0.671,
+        "gate_flags": true,
+        "rules_flag": false,
+        "rules_flag_without_alignment": false,
+        "reasons": []
+      }
+    ]
+  }
+}
