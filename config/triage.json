@@ -5,7 +5,7 @@
     "gad": "worr\\w* (?:about|over) (?:everything|many|lots of|work|health|money|family|the future|small things)|what if|can'?t stop worrying|always worried",
     "depression": "hopeless\\w*|empty|sad (?:most|every) day|down most days|no pleasure|(?:nothing|no longer) (?:is )?enjoy\\w*|lost interest|worthless\\w*|tearful",
     "ptsd": "trauma\\w*|accident|assault\\w*|attack\\w*|combat|deployment|crash|abuse\\w*|the event|what happened|since the (?:accident|attack|crash|assault|fire|war)",
-    "ocd": "germs?|contaminat\\w*|harm\\w*|just right|symmetr\\w*|locks?|locked|stove|checking|counting|ritual\\w*",
+    "ocd": "germs?|contaminat\\w*|(?<!self-)(?<!self )harm\\w*(?!\\w* (?:him|her|them|my|your|one)sel(?:f|ves))|just right|symmetr\\w*|locks?|locked|stove|checking|counting|ritual\\w*",
     "adhd": "since childhood|as a child|since (?:grade|primary|elementary) school|teachers|report cards?|always been (?:distract\\w*|forgetful|disorgani\\w*|restless)|loses (?:things|keys|track)",
     "substance_use": "drink\\w*|alcohol|beer|wine|liquor|drugs?|cannabis|marijuana|opioid\\w*|pills|getting high|hangover\\w*",
     "eating_disorder": "weight|body (?:shape|size)|thin(?:ner)?|getting (?:larger|bigger)|becoming larger|skip(?:s|ping)? meals|portions?|extra pounds"

@@ -4,7 +4,8 @@ Contestants run here (keys live in the cloud environment):
   openai   gpt-6.2-astra, OpenAI's newest frontier model, through api.openai.com
   ours     our configured component per task: cited -> Qwen/Qwen3.5-9B (the service's answer model),
            claim -> Qwen/Qwen3.8-27B (the grounded verifier), triage -> the overlap + triage pipeline
-           (Qwen3.5-9B phrase extractor, SapBERT matching, triage.py, safety risk pattern)
+           (Qwen3.5-9B phrase extractor, SapBERT matching, triage.py, safety risk pattern) with the
+           LLM triage step (llm_triage.py, Qwen3.8-27B names primary / co_occurring)
   fable_api Claude Fable 5.2 through the Anthropic API (CCA_ANTHROPIC_KEY), the no-click route
   qwen27b  reference row: Qwen/Qwen3.8-27B with the plain prompt on every task
 
@@ -94,7 +95,11 @@ def ours_triage(text: str) -> str:
     with _lock:
         if _triager is None:
             client = ChatClient("Qwen/Qwen3.5-9B", base_url=HF, api_key="proxy-injected")
-            _triager = OverlapAgent(SapBERTEmbedder(), params=BASELINE, extractor=lambda t: llm_extract(t, client))
+            from cca.llm_triage import MODEL as TRIAGE_MODEL, LLMTriage
+            emb = SapBERTEmbedder()
+            judge = LLMTriage(ChatClient(TRIAGE_MODEL, base_url=HF, api_key="proxy-injected"),
+                              ["gad", "depression", "ptsd", "ocd", "adhd", "substance_use", "eating_disorder"])
+            _triager = OverlapAgent(emb, params=BASELINE, extractor=lambda t: llm_extract(t, client), triage_llm=judge)
     phrases = _triager.extractor(text)
     with _lock:  # the embedder is not thread safe
         agent = _triager
@@ -126,7 +131,7 @@ def respond(contestant: str, item: dict) -> tuple[str, str]:
             return "Qwen/Qwen3.5-9B", chat(HF, "Qwen/Qwen3.5-9B", p, False)
         if item["task"] == "claim":
             return "Qwen/Qwen3.8-27B", chat(HF, "Qwen/Qwen3.8-27B", p, False)
-        return "cca-triage(Qwen3.5-9B+SapBERT)", ours_triage(item["vignette"])
+        return "cca-triage(Qwen3.5-9B+SapBERT+Qwen3.8-27B)", ours_triage(item["vignette"])
     raise ValueError(contestant)
 
 
