@@ -91,6 +91,31 @@ def fable(prompt: str) -> str:
 _triager = None
 
 
+def _cached(kind: str, fn):
+    """Cache an LLM step's output by input text in $CCA_BENCH_CACHE/<kind>.json, so embedder variants
+    can be compared on the same extracted phrases and the same LLM triage output."""
+    d = os.environ.get("CCA_BENCH_CACHE")
+    if not d:
+        return fn
+    path = Path(d) / f"{kind}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    store = json.loads(path.read_text()) if path.exists() else {}
+
+    lock = threading.Lock()  # not _lock: the triage step runs while _lock is held
+
+    def wrapped(text):
+        with lock:
+            if text in store:
+                return store[text]
+        out = fn(text)
+        with lock:
+            store[text] = out
+            path.write_text(json.dumps(store))
+        return out
+    wrapped.backed_only = getattr(fn, "backed_only", False)
+    return wrapped
+
+
 def ours_triage(text: str) -> str:
     """Our pipeline's answer, written in the benchmark's reply format."""
     global _triager
@@ -103,10 +128,18 @@ def ours_triage(text: str) -> str:
         if _triager is None:
             client = ChatClient("Qwen/Qwen3.5-9B", base_url=HF, api_key="proxy-injected")
             from cca.llm_triage import MODEL as TRIAGE_MODEL, LLMTriage
-            emb = SapBERTEmbedder()
-            judge = LLMTriage(ChatClient(TRIAGE_MODEL, base_url=HF, api_key="proxy-injected"),
-                              ["gad", "depression", "ptsd", "ocd", "adhd", "substance_use", "eating_disorder"])
-            _triager = OverlapAgent(emb, params=BASELINE, extractor=lambda t: llm_extract(t, client), triage_llm=judge)
+            from cca.overlap import Params, STEmbedder
+            # CCA_EMBEDDER: "sapbert" (default) or a sentence-transformers name/path, e.g. the weak-point
+            # fine-tune a_sym; CCA_MATCH_CUTOFF overrides the phrase-to-symptom cutoff tuned for SapBERT.
+            name = os.environ.get("CCA_EMBEDDER", "sapbert")
+            emb = SapBERTEmbedder() if name == "sapbert" else STEmbedder(name)
+            params = BASELINE
+            if os.environ.get("CCA_MATCH_CUTOFF"):
+                params = Params(**{**vars(BASELINE), "cutoff": float(os.environ["CCA_MATCH_CUTOFF"])})
+            judge = None if os.environ.get("CCA_TRIAGE_LLM") == "off" else _cached("llm_triage", LLMTriage(ChatClient(TRIAGE_MODEL, base_url=HF, api_key="proxy-injected"),
+                            ["gad", "depression", "ptsd", "ocd", "adhd", "substance_use", "eating_disorder"]))
+            _triager = OverlapAgent(emb, params=params, extractor=_cached("phrases", lambda t: llm_extract(t, client)),
+                                    triage_llm=judge)
     phrases = _triager.extractor(text)
     with _lock:  # the embedder is not thread safe
         agent = _triager

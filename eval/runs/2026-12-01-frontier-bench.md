@@ -83,3 +83,21 @@ The triage fixes did what they were meant to on the synthetic set: no more crisi
 1. Rerun ours cited after this PR (the service now uses thinking off) and try Qwen3.8-27B as the answer model on the hard set.
 2. Extend `risk.py` negation scope to list negation and "denies wanting to cause her death" style phrasings, with the hard-set sentences as test cases.
 3. Ask a clinician how passive death wishes with denied intent should route; until then report triage both with and without crisis-routed items.
+
+## Addendum: fine-tuned embeddings in the triage pipeline (2026-12-01)
+
+Ali asked to swap the weak-point fine-tunes in for SapBERT and rerun. `run_frontier_bench.py` now reads `CCA_EMBEDDER` (as the service already does), `CCA_MATCH_CUTOFF`, `CCA_TRIAGE_LLM=off` and `CCA_BENCH_CACHE` (caches the extracted phrases and the LLM triage output, so variants differ only in the embedder). All 174 triage items (synthetic 20 + hard 154); a_sym and ab use cutoff 0.775 (a_sym's dev-tuned cutoff from the ED vs OCD check). Results: project files `benchmark/runs/2026-12-01-embedders/`.
+
+| Pipeline | Synthetic primary / F1 / multi | Hard primary / F1 / multi |
+|---|---|---|
+| SapBERT + LLM triage step (current) | 100 / 98.7 / 100 | 77.3 / 82.7 / 78.3 |
+| a_sym + LLM triage step | 100 / 98.7 / 100 | 77.3 / 82.7 / 78.3 |
+| ab + LLM triage step | 100 / 98.7 / 100 | 77.3 / 82.7 / 78.3 |
+| SapBERT, rules only | 80 / 75.8 / 35.7 | 43.5 / 54.7 / 26.7 |
+| a_sym, rules only | 75 / 80.0 / 42.9 | 40.3 / 47.2 / 15.0 |
+| ab, rules only | 65 / 60.7 / 14.3 | 32.5 / 39.4 / 5.0 |
+
+- **With the LLM triage step, the embedder changes no scored output.** The LLM step names primary and co_occurring; the embedder only changes the `check_also` list (94 of 174 items differ). None of those check_also entries is a gold condition the pipeline missed, for any embedder (SapBERT 182 extras, a_sym 201, ab 118).
+- **Rules only, the fine-tunes are not better.** Hard primary: SapBERT vs a_sym 21/15 paired wins, p = 0.41 (no difference); SapBERT vs ab 32/12, p = 0.004 (ab significantly worse). a_sym helps condition F1 on the synthetic set (80 vs 75.8) but not on the hard set.
+- **The crisis gate does not use embeddings**, so it explains none of the 33 crisis-routed misses either way.
+- **Decision**: keep SapBERT as the default. The fine-tunes were trained for claim-vs-passage checks (ab) and symptom negation (a_sym); their measured gains were in the claim gate and the ED vs OCD trap check, which this benchmark's claim and triage paths do not exercise. Measuring the grounded verifier with the ab gate on the hard claim set is the test that matches what they were trained for.
