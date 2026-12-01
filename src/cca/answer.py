@@ -146,5 +146,12 @@ def answer(question: str, retriever, client: ChatClient, k: int = 8, min_top_sco
         reason = "no passages matched" if not hits else f"top retrieval score {hits[0].score} below {min_top_score}"
         return Answer(question, f"{ABSTAIN_TOKEN}: {reason}", True,
                       sources=[{"n": i, "pmid": h.doc["pmid"]} for i, h in enumerate(hits, 1)], model=client.model)
-    raw = client.complete(build_messages(question, hits))
+    raw = ""
+    for _ in range(3):  # Qwen3.5 on some HF router providers thinks by default and can return empty content
+        try:
+            raw = client.complete(build_messages(question, hits), reasoning_effort="none")
+        except TypeError:  # a client without the reasoning_effort argument (tests, other wrappers)
+            raw = client.complete(build_messages(question, hits))
+        if raw.strip():
+            break
     return parse_answer(question, raw, hits, model=client.model)
