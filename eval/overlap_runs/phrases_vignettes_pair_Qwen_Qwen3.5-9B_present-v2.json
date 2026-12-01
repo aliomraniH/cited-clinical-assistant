@@ -1,0 +1,458 @@
+{
+ "p001": [
+  "worried about becoming larger",
+  "spends time looking at reflection",
+  "assesses how body looks",
+  "follows strict eating rules",
+  "rules linked to shape concerns",
+  "rules linked to control concerns",
+  "asks if eating too much",
+  "asks if gaining weight"
+ ],
+ "p002": [
+  "eats very little",
+  "worry extra food makes them larger",
+  "spend time looking in mirrors",
+  "check how clothes fit",
+  "follow strict meal habits",
+  "eat certain foods in specific ways",
+  "feel habits keep body under control",
+  "ask if they ate enough",
+  "ask if body looks the way they want"
+ ],
+ "p003": [
+  "avoids meals due to weight worry",
+  "feels compelled to exercise intensely",
+  "follows strict eating rules",
+  "asks others to confirm eating enough",
+  "asks others to confirm body looks acceptable"
+ ],
+ "p004": [
+  "worried about adding extra pounds",
+  "urge to exercise mandatorily",
+  "pushing self when exhausted",
+  "strict rules about body image",
+  "treating foods as untouchable",
+  "asks if eaten enough",
+  "asks if body is changing"
+ ],
+ "p005": [
+  "strong urge to exercise daily",
+  "limits food intake due to weight fear",
+  "follows strict eating rules",
+  "links habits to body appearance",
+  "asks others to confirm eating amount",
+  "asks others to confirm size is acceptable"
+ ],
+ "p006": [
+  "strong compulsion to work out",
+  "must work out even when tired",
+  "limits food intake due to weight worry",
+  "meals follow strict patterns",
+  "concerns about size and shape",
+  "repeats same steps each time eating",
+  "seeks confirmation on eating amount",
+  "seeks confirmation body is within limits"
+ ],
+ "p007": [
+  "eating very little",
+  "worried about putting on extra pounds",
+  "strong urge to work out",
+  "exercise to keep control",
+  "meals follow strict ritualistic rules",
+  "repeatedly asks for reassurance"
+ ],
+ "p008": [
+  "feels unable to miss a workout",
+  "must do exercise each day",
+  "limits food due to weight fear",
+  "follows strict eating habits",
+  "allows only certain foods at specific times",
+  "links rules to body appearance",
+  "asks for reassurance about eating enough",
+  "asks for reassurance about size acceptability"
+ ],
+ "p009": [
+  "The patient reports frequent",
+  "intrusive thoughts about hurting others that feel foreign",
+  "They describe spending many hours washing their hands",
+  "cleaning their surroundings to a degree that interferes with daily activities",
+  "Their meals follow strict",
+  "ritualized rules about how food must be prepared",
+  "consumed because they believe it is necessary to keep safe or feel correct",
+  "They repeatedly seek confirmation from others that doors are locked",
+  "that nothing dangerous is happening",
+  "that everything feels right"
+ ],
+ "p010": [
+  "spends great deal of time washing hands",
+  "cleaning the house many times a day",
+  "double-checks that doors are locked",
+  "double-checks that appliances are turned off",
+  "repeatedly goes back to verify each one",
+  "follows strict routines about food preparation",
+  "follows strict routines about how food is eaten",
+  "insists process must be exact to feel safe",
+  "repeatedly asks clinician to confirm nothing is wrong",
+  "repeatedly asks clinician to confirm nothing is dangerous",
+  "seeking reassurance over and over again"
+ ],
+ "p011": [
+  "spends great deal of time cleaning",
+  "feels compelled to repeat washing activity",
+  "goes back over doors and windows",
+  "checks appliances to ensure they are off",
+  "frequently asks therapist to confirm safety",
+  "follows strict rules for meal preparation",
+  "insists on certain steps and sequences",
+  "repeatedly seeks reassurance everything is correct",
+  "seeks reassurance no danger is present"
+ ],
+ "p012": [
+  "has intrusive thoughts about harming others",
+  "feels thoughts are out of character",
+  "is preoccupied with germs",
+  "avoids things she thinks are dirty",
+  "eats meals in precise routines",
+  "eats only in a specific order",
+  "believes routines keep her safe",
+  "asks clinician to confirm doors are locked",
+  "asks for reassurance nothing bad will happen"
+ ],
+ "p013": [
+  "persistent worry about germs",
+  "feels compelled to keep spotless",
+  "spends time washing hands",
+  "spends time cleaning surroundings",
+  "follows strict ritualistic steps",
+  "believes actions keep her safe",
+  "repeatedly asks others to confirm doors locked",
+  "repeatedly asks others to confirm things done correctly"
+ ],
+ "p014": [
+  "goes over steps many times",
+  "repeatedly checks doors are locked",
+  "needs objects arranged in balanced way",
+  "feels uncomfortable when things not aligned",
+  "follows strict personal rules for meals",
+  "performs specific actions before eating",
+  "asks repeatedly for reassurance"
+ ],
+ "p015": [
+  "unwanted ideas about hurting others",
+  "ideas feel strange and out of control",
+  "spends time washing hands repeatedly",
+  "cleans environment repeatedly",
+  "follows strict rules about meal preparation",
+  "follows strict rules about eating meals",
+  "believes habits keep others safe",
+  "believes habits make him feel right",
+  "asks others to double-check doors are locked",
+  "asks others to check if nothing is amiss",
+  "seeks reassurance over and over again"
+ ],
+ "p016": [
+  "desires objects arranged in order",
+  "feels uneasy when not aligned",
+  "repeatedly verifies doors are secured",
+  "repeatedly verifies appliances are secured",
+  "repeatedly verifies locks are secured",
+  "eats foods in specific sequence",
+  "avoids particular food combinations",
+  "asks for task confirmation repeatedly",
+  "asks for safety confirmation repeatedly"
+ ],
+ "p017": [
+  "constantly looks at reflection",
+  "worries about body appearance",
+  "deliberately limits food intake",
+  "afraid of putting on weight",
+  "feels internal push to work out",
+  "cannot relax from need to be active",
+  "experiences distressing unwanted thoughts",
+  "thoughts about hurting other people",
+  "thoughts feel foreign to self"
+ ],
+ "p018": [
+  "examines her body frequently",
+  "worries about how she looks",
+  "limits the amount she eats",
+  "afraid of putting on extra weight",
+  "feels a strong need to work out",
+  "needs to work out regularly",
+  "reports intrusive thoughts about hurting others",
+  "thoughts feel strange and not like her"
+ ],
+ "p019": [
+  "constantly examining their appearance",
+  "comparing body looks throughout the day",
+  "limiting meals due to weight fear",
+  "urge to engage in vigorous activity",
+  "cannot relax without completing a workout",
+  "sudden distressing thoughts about hurting others",
+  "thoughts feel foreign and unsettling"
+ ],
+ "p020": [
+  "spends time looking at mirrors",
+  "measures body to see changes",
+  "limits eating due to weight worry",
+  "feels compulsion to exercise daily",
+  "pushes exercise beyond typical limits",
+  "spends hours washing hands repeatedly",
+  "cleans house repeatedly"
+ ],
+ "p021": [
+  "constantly monitoring body looks",
+  "stepping in front of mirrors",
+  "measuring herself",
+  "limits amount of food",
+  "afraid of putting on extra pounds",
+  "strong urge to exercise",
+  "vigorous exercise each day",
+  "repeatedly checks appearance"
+ ],
+ "p022": [
+  "overwhelming urge to work out daily",
+  "cannot skip working out",
+  "constantly looks at mirrors",
+  "checks how body looks",
+  "compares different body parts",
+  "limits food due to fear of size increase",
+  "strong need for objects arranged symmetrically",
+  "uneasy when things are out of place"
+ ],
+ "p023": [
+  "The patient describes a persistent urge to exercise almost every day",
+  "feeling as though it were a mandatory part of their routine",
+  "They limit their food intake because they are afraid of gaining weight",
+  "They frequently spend time looking at mirrors or measuring themselves to check their shape",
+  "They also report a constant worry about germs",
+  "try to avoid contact with surfaces they consider dirty"
+ ],
+ "p024": [
+  "spends time looking in mirrors",
+  "constantly worries about body looks",
+  "feels urge to exercise many times",
+  "deliberately limits how much she eats",
+  "becomes upset when objects not arranged neatly",
+  "becomes upset when things do not feel balanced"
+ ],
+ "p025": [
+  "spends many hours washing hands and cleaning house",
+  "feels unable to stop cleaning",
+  "needs to double-check doors are locked",
+  "needs to double-check appliances are turned off",
+  "returns to same tasks repeatedly",
+  "has intrusive thoughts about hurting others",
+  "finds intrusive thoughts strange and out of character",
+  "feels strong urge to work out",
+  "feels exercising is something they must do"
+ ],
+ "p026": [
+  "strong need for things arranged in a particular way",
+  "spends time making sure objects line up",
+  "frequent unwanted thoughts about hurting someone",
+  "feels thoughts are foreign and out of character",
+  "engages in repetitive washing and cleaning",
+  "compelled to make environment spotless",
+  "limits how much she eats",
+  "afraid of gaining weight"
+ ],
+ "p027": [
+  "urge to arrange objects neatly and evenly",
+  "uneasy when things are out of place",
+  "intrusive unwanted images of harming others",
+  "images feel foreign and distressing",
+  "spends time washing hands and cleaning",
+  "repeats cleaning tasks many times",
+  "compulsion to engage in vigorous physical activity",
+  "must exercise on a regular schedule",
+  "feels unsettled without exercise"
+ ],
+ "p028": [
+  "scrubs hands for many hours each day",
+  "tidies home because she feels uneasy",
+  "becomes distressed when objects are not lined up",
+  "insists things be rearranged until they seem balanced",
+  "worries constantly that germs could make her sick",
+  "avoids touching many everyday items",
+  "limits the amount she eats",
+  "afraid extra food will cause her to gain weight"
+ ],
+ "p029": [
+  "The patient reports having frequent",
+  "intrusive thoughts about harming others that feel foreign",
+  "not like their own",
+  "They describe an intense fear of becoming dirty or infected by germs",
+  "They also feel a strong compulsion to arrange objects so they are balanced",
+  "just right",
+  "In addition",
+  "they spend a lot of time looking at their body to assess its shape"
+ ],
+ "p030": [
+  "intense worry about being dirty",
+  "washes hands frequently",
+  "avoids touching surfaces",
+  "constantly checks doors",
+  "checks appliances repeatedly",
+  "checks locks repeatedly",
+  "intrusive thoughts about hurting others",
+  "spends time looking at mirrors",
+  "measures body shape"
+ ],
+ "p031": [
+  "intrusive thoughts about hurting others",
+  "worry about being dirty",
+  "worry about germs in surroundings",
+  "spends time washing hands",
+  "spends time cleaning surfaces",
+  "limits eating due to weight fear"
+ ],
+ "p032": [
+  "feels uneasy unless balanced or just right",
+  "repeatedly goes back to verify doors locked",
+  "repeatedly goes back to verify appliances off",
+  "repeatedly goes back to verify paperwork correct",
+  "experiences intrusive unwanted thoughts about hurting someone",
+  "finds thoughts about hurting someone foreign and distressing",
+  "limits eating due to fear of gaining weight"
+ ],
+ "p033": [
+  "feels inner push to exercise constantly",
+  "limits eating due to fear of weight gain",
+  "spends time arranging items for balance",
+  "avoids touching surfaces believed to be dirty",
+  "worries a lot about germs"
+ ],
+ "p034": [
+  "feels compelled to work out when exhausted",
+  "limits food intake due to weight gain worry",
+  "intrusive thoughts about hurting another person",
+  "spends time washing hands and cleaning home",
+  "feels tasks must be repeated many times"
+ ],
+ "p035": [
+  "spends time looking in mirrors",
+  "constantly measures body parts",
+  "eats only very small amounts",
+  "worries food will make her larger",
+  "has sudden unwanted thoughts about hurting others",
+  "repeatedly checks doors and stoves",
+  "checks things to make sure they are secured"
+ ],
+ "p036": [
+  "constantly worried about gaining weight",
+  "eats very little",
+  "frequently stands in front of mirrors",
+  "uses a tape measure to check body",
+  "scrubs hands repeatedly",
+  "cleans kitchen repeatedly",
+  "returns to same tasks several times",
+  "arranges objects to line up perfectly",
+  "feels uneasy when items are out of place"
+ ],
+ "p037": [
+  "looks at reflection frequently",
+  "worries about body appearance",
+  "feels urge to exercise",
+  "washes hands repeatedly",
+  "cleans surroundings extensively",
+  "fears becoming contaminated"
+ ],
+ "p038": [
+  "deliberately limits eating due to weight fear",
+  "spends time looking in mirrors",
+  "measures body to check for size increase",
+  "has intrusive thoughts about harming others",
+  "frequently checks doors and appliances"
+ ],
+ "p039": [
+  "eating very little",
+  "worried about putting on extra pounds",
+  "spend a lot of time looking at themselves in mirrors",
+  "measuring how their body looks",
+  "going over the same tasks many times",
+  "washing their hands far more often than necessary",
+  "cleaning their living space far more often than necessary"
+ ],
+ "p040": [
+  "spends time looking at mirrors",
+  "measures their body",
+  "worries about how they appear",
+  "limits how much they eat",
+  "terrified of gaining extra weight",
+  "worries about germs",
+  "feeling contaminated",
+  "washes hands far more often",
+  "cleans surfaces far more often"
+ ],
+ "p041": [
+  "persistent worry about body part appearance",
+  "unrelated to weight or overall size",
+  "repeatedly seeking reassurance from friends",
+  "seeking reassurance from family",
+  "looking in mirrors many times daily",
+  "monitoring the specific area"
+ ],
+ "p042": [
+  "spends time examining self in mirrors",
+  "repeatedly looks at same spot",
+  "absorbed by minor imperfection",
+  "preoccupied with how feature looks",
+  "feature looks causes constant distress",
+  "no worries about overall shape",
+  "no worries about weight"
+ ],
+ "p043": [
+  "constantly worried about nose irregularity",
+  "believes others can see flaw",
+  "uneasy about skin spot",
+  "uneasy about stray hair",
+  "feels flaws draw attention",
+  "avoids having picture taken",
+  "skips social gatherings",
+  "repeatedly asks for reassurance"
+ ],
+ "p044": [
+  "looking at themselves in mirrors",
+  "searching for an imperfection",
+  "avoid having their picture taken",
+  "skip social gatherings",
+  "preoccupied with look of single feature"
+ ],
+ "p045": [
+  "spends time looking in mirrors",
+  "repeatedly checks imperfect spot",
+  "worries about specific part looking",
+  "asks friends about visible flaw",
+  "asks family about visible flaw",
+  "checking takes up much of day",
+  "reassurance-seeking takes up much of day"
+ ],
+ "p046": [
+  "steer clear of taking pictures",
+  "skip social gatherings",
+  "feel uneasy about appearance",
+  "worry about one aspect",
+  "absorbed in minor issue",
+  "worries about nose or skin",
+  "worries about hair"
+ ],
+ "p047": [
+  "stays away from gatherings",
+  "refuses to be photographed",
+  "looks in mirrors repeatedly",
+  "asks if imperfection is visible",
+  "preoccupied with appearance to others"
+ ],
+ "p048": [
+  "stays away from taking pictures",
+  "skips gatherings",
+  "preoccupied with specific part of appearance",
+  "worry centers on how feature looks",
+  "repeatedly looks at herself in mirrors",
+  "examine that area",
+  "limit social interactions",
+  "avoid situations where might be seen"
+ ]
+}

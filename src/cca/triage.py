@@ -83,7 +83,9 @@ class Triager:
         pair_lead = pair.get("primary") if pair else None
         if pair_lead and ev[pair_lead]["score"] < self.primary_min:
             pair_lead = None  # one weak mention is a check_also, not a primary
-        if pair and top in (None, "ocd") and (pair_lead or pair.get("boundary")):
+        # the resolver only compares ED with OCD: let it pick the primary only when one of the two leads
+        pair_in_lead = best in ("ocd", "eating_disorder") or top == "ocd"
+        if pair and top in (None, "ocd") and pair_in_lead and (pair_lead or pair.get("boundary")):
             # ED is not a core condition, so the scorer's top can never be ED: let the
             # function-based resolver decide between them
             t.boundary = bool(pair.get("boundary"))
@@ -101,6 +103,12 @@ class Triager:
                 t.check_also.append(c)  # a cue alone (e.g. the word "weight") is not enough to ask
         if t.primary is None and t.co_occurring:  # nothing reached primary_min: cannot happen, kept for safety
             t.primary = t.co_occurring.pop(0)
+        return self.finish(t, text, pair)
+
+    def finish(self, t: Triage, text: str, pair: dict | None = None) -> Triage:
+        """Questions, referrals, red flags and message for whatever primary / co_occurring / check_also
+        t holds (also used after an LLM step sets them, see llm_triage.py)."""
+        t.questions, t.referrals, t.red_flags = [], [], []
         surfaced = ([t.primary] if t.primary else []) + t.co_occurring + t.check_also
         seq = self.cfg["sequence_questions"]
         for i, a in enumerate(surfaced):
@@ -115,8 +123,7 @@ class Triager:
             hits = self._hits(rx, text)
             if hits:
                 t.red_flags.append({"id": fid, "found": hits[:3], "message": msg})
-        if t.boundary:
-            t.message = pair.get("message", "")
+        t.message = pair.get("message", "") if (t.boundary and pair) else ""
         if t.primary:
             parts = [f"Most evidence points to {self.labels[t.primary]}"]
             if t.co_occurring:

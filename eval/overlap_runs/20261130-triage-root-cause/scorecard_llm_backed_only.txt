@@ -1,0 +1,8 @@
+core120        n=120  primary=98.3  strong_recall=97.1  surfaced_recall=100.0  extra_strong_per_item=0.24  f1=89.5
+ed40           n=40  primary=100.0  strong_recall=98.8  surfaced_recall=100.0  extra_strong_per_item=0.0  f1=99.0
+ed40_ho        n=40  primary=100.0  strong_recall=100.0  surfaced_recall=100.0  extra_strong_per_item=0.03  f1=99.0
+pair48         n=48  primary=100.0  strong_recall=93.8  surfaced_recall=98.8  extra_strong_per_item=0.17  f1=90.1
+pair48_ho      n=48  primary=100.0  strong_recall=90.0  surfaced_recall=97.5  extra_strong_per_item=0.17  f1=87.5
+bench20_run1   n=20  primary=100.0  strong_recall=93.3  surfaced_recall=100.0  extra_strong_per_item=0.05  f1=94.6
+bench20_run2   n=20  primary=100.0  strong_recall=93.3  surfaced_recall=100.0  extra_strong_per_item=0.05  f1=94.6
+gpt40          n=40  primary=100.0  strong_recall=100.0  surfaced_recall=100.0  extra_strong_per_item=0.0  f1=100.0
