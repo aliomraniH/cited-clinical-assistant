@@ -121,11 +121,17 @@ class ChatClient:
         self.session = session or requests.Session()
         self.timeout = timeout
 
-    def complete(self, messages: list[dict], temperature: float = 0.0, max_tokens: int = 700) -> str:
+    def complete(self, messages: list[dict], temperature: float = 0.0, max_tokens: int = 700,
+                 reasoning_effort: str | None = None) -> str:
+        """reasoning_effort="none" turns thinking off. Needed for Qwen3.5 on the HF router: some providers
+        (Together, Parasail) think by default, spend the whole token budget on it and return empty content."""
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
+        body = {"model": self.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
+        if reasoning_effort:
+            body["reasoning_effort"] = reasoning_effort
         resp = self.session.post(
             f"{self.base_url}/chat/completions",
-            json={"model": self.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens},
+            json=body,
             headers=headers,
             timeout=self.timeout,
         )

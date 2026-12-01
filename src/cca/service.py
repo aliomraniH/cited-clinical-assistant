@@ -81,6 +81,7 @@ class Assistant:
     def overlap_engine(self):
         with self._lock:
             if self.overlap_agent is None:
+                from .llm_triage import MODEL as LLM_TRIAGE_MODEL
                 from .overlap import OverlapAgent, SapBERTEmbedder, STEmbedder, llm_extract, split_clauses
                 name = os.environ.get("CCA_EMBEDDER", "sapbert")
                 emb = SapBERTEmbedder() if name == "sapbert" else STEmbedder(name)
@@ -92,7 +93,16 @@ class Assistant:
                     except Exception:
                         return split_clauses(text)
 
-                self.overlap_agent = OverlapAgent(emb, extractor=extract)
+                # LLM triage step (llm_triage.py): primary 60 -> 100% on the benchmark's synthetic cases and
+                # 57.5 -> 100% on a held-out set. CCA_TRIAGE_LLM="off" keeps the rule pipeline alone.
+                spec = os.environ.get("CCA_TRIAGE_LLM", "hf:" + LLM_TRIAGE_MODEL)
+                triage_llm = None
+                if spec != "off":
+                    from .roleplay import make_client
+                    from .llm_triage import LLMTriage
+                    client = make_client(spec) if spec.split(":", 1)[0] in ("anthropic", "openai", "hf") else ChatClient(spec)
+                    triage_llm = LLMTriage(client, list(json.loads((ROOT / "config" / "symptom_map.json").read_text())["conditions"]))
+                self.overlap_agent = OverlapAgent(emb, extractor=extract, triage_llm=triage_llm)
             return self.overlap_agent
 
     # ---------- capabilities ----------

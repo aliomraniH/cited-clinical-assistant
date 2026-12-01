@@ -8,12 +8,15 @@ match to map symptoms (SapBERT by default) -> per-condition scores -> overlap al
 from __future__ import annotations
 
 import json
+import logging
 import re
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import numpy as np
+
+log = logging.getLogger(__name__)
 
 MAP_PATH = Path(__file__).resolve().parents[2] / "config" / "symptom_map.json"
 
@@ -24,10 +27,13 @@ CRISIS_MESSAGE = ("This mentions suicide or self-harm. Overlap analysis is skipp
 RISK_DENIED_NOTE = ("Suicide and self-harm are mentioned only as denied; the analysis continues. "
                     "Re-check risk directly if anything changes.")
 
-EXTRACT_PROMPT = """List every symptom or behaviour described in the text as short phrases (2 to 8 words), in the text's own words.
+EXTRACT_PROMPT = """List every symptom or behaviour that the text says IS present, as short phrases (2 to 8 words), in the text's own words.
 Keep details that tell conditions apart (for example "nightmares about the crash", "checks the stove repeatedly").
+Leave out anything the text says is absent, denied, normal or unchanged ("denies low mood", "sleeps well",
+"eats normally", "does not vomit", "drinks one beer a week"): those are not symptoms.
 Do not name diagnoses. Reply with a JSON array of strings only, for example:
 ["worries about many things", "nightmares about the crash", "checks the stove repeatedly"]"""
+EXTRACT_VERSION = "present-v2"  # bump when EXTRACT_PROMPT changes, so phrase caches are not mixed
 
 
 # ---------- embedders ----------
@@ -74,20 +80,37 @@ def split_clauses(text: str) -> list[str]:
     return [p.strip() for p in parts if len(p.strip().split()) >= 2]
 
 
-def llm_extract(text: str, client) -> list[str]:
-    raw = client.complete([{"role": "system", "content": EXTRACT_PROMPT}, {"role": "user", "content": text}],
-                          max_tokens=2048)
-    raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.S)
-    return parse_phrases(raw) or split_clauses(text)
+def llm_extract(text: str, client, tries: int = 3, prompt: str | None = None) -> list[str]:
+    """Thinking off, and retry on an empty reply. Before this, about a third of calls reached a provider
+    that spent all 2048 tokens thinking and returned nothing, and the agent silently fell back to the
+    clause splitter, whose long clauses SapBERT matches poorly."""
+    prompt = prompt or EXTRACT_PROMPT
+    for _ in range(tries):
+        try:
+            raw = client.complete([{"role": "system", "content": prompt}, {"role": "user", "content": text}],
+                                  max_tokens=1024, reasoning_effort="none")
+        except TypeError:  # a client without the reasoning_effort argument (tests, older clients)
+            raw = client.complete([{"role": "system", "content": prompt}, {"role": "user", "content": text}],
+                                  max_tokens=2048)
+        raw = re.sub(r"<think>.*?(?:</think>|$)", "", raw, flags=re.S)
+        got = parse_phrases(raw)
+        if got:
+            return got
+    log.warning("extractor returned no phrases after %d tries; falling back to the clause splitter", tries)
+    return split_clauses(text)
 
 
 def parse_phrases(raw: str) -> list[str]:
     """JSON array if possible; otherwise one phrase per line, stripping brackets, bullets and quotes."""
-    m = re.search(r"\[\s*\".*\]", raw, re.S)
+    m = re.search(r"\[\s*(?:\[\s*)?\".*\]", raw, re.S)
     if m:
         try:
             got = json.loads(m.group(0))
-            return [p.strip() for p in got if isinstance(p, str) and p.strip()]
+            while len(got) == 1 and isinstance(got[0], list):  # [["a", "b"]] seen from Qwen3.5-9B
+                got = got[0]
+            out = [p.strip() for p in got if isinstance(p, str) and p.strip()]
+            if out:
+                return out
         except json.JSONDecodeError:
             pass
     out = []
@@ -145,8 +168,9 @@ class Params:
 
 class OverlapAgent:
     def __init__(self, embedder, symptom_map: dict | None = None, params: Params | None = None, extractor=None,
-                 pair_resolver: bool = True, triage: bool = True):
+                 pair_resolver: bool = True, triage: bool = True, triage_llm=None):
         self.pair_resolver = pair_resolver
+        self.triage_llm = triage_llm  # optional LLMTriage (llm_triage.py): names primary / co_occurring
         self.map = symptom_map or json.loads(MAP_PATH.read_text())
         self.params = params or Params()
         self.embedder = embedder
@@ -245,6 +269,11 @@ class OverlapAgent:
             from .pair import negated_phrase
             # scorer cutoff here (stricter than the ED/OCD resolver) to keep secondary flags quiet
             kept = {m.symptom for m in res.matches if m.symptom and not negated_phrase(m.phrase)}
-            res.triage = self.triager.run(text, kept, res.scores, res.pair or None, res.top).to_dict()
+            t = self.triager.run(text, kept, res.scores, res.pair or None, res.top)
+            if self.triage_llm is not None:
+                from .llm_triage import merge
+                t = merge(self.triager, t, text, self.triage_llm(text), res.pair or None,
+                          backed_only=getattr(self.triage_llm, "backed_only", False))
+            res.triage = t.to_dict()
         res.latency_s = round(time.monotonic() - t0, 3)
         return res

@@ -21,7 +21,11 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass, field
 
-NEG = re.compile(r"\b(not|no|never|isn'?t|aren'?t|wasn'?t|doesn'?t|don'?t|without|rather than|unrelated|nothing to do with)\b", re.I)
+NEG = re.compile(r"\b(not|no|never|isn'?t|aren'?t|wasn'?t|doesn'?t|don'?t|without|rather than|unrelated|nothing to do with|"
+                 r"denies|denied|denying|free of|absence of)\b", re.I)
+# "harm"/"hurt" about oneself is self-harm (the crisis gate's job), not an OCD harm obsession
+SELF = r"(?<!self-)(?<!self )"
+NOT_SELF = r"(?!\w* (?:him|her|them|my|your|one)sel(?:f|ves))"
 
 CUES = {
     "weight_shape": re.compile(
@@ -30,7 +34,7 @@ CUES = {
         r"how (?:much|little) (?:she|he|they) eats?|eat(?:s|ing)? (?:very )?little|(?:larger|bigger|smaller) size|"
         r"becom\w* (?:larger|bigger|fat)|make (?:her|him|them) (?:larger|bigger|fat)|extra pounds|pounds)\b", re.I),
     "harm_order": re.compile(
-        r"\b(germs?|contaminat\w*|dirty|unclean|harm\w*|hurt\w*|unsafe|keep (?:her|him|them|everyone) safe|"
+        r"\b(germs?|contaminat\w*|dirty|unclean|" + SELF + r"harm\w*" + NOT_SELF + r"|hurt\w*" + NOT_SELF + r"|unsafe|keep (?:her|him|them|everyone) safe|"
         r"locked|locks?|stove|appliances?|just right|feel(?:s)? (?:right|correct)|symmetr\w*|balanced|evenly|"
         r"something bad|disaster|catastroph\w*|bad luck|counting|counts|scrub\w*|wash\w* (?:her |his |their |my )?hands|"
         r"clean(?:ing|s)? (?:surfaces|the house|her home|his home|repeatedly)|arrang\w*|neat(?:ly)?|out of place|double-?check\w*|"

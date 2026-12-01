@@ -1,0 +1,423 @@
+{
+ "gpt-triage-b1-1": [
+  "tired by time she gets to work",
+  "lain awake most nights",
+  "worries about rent rising",
+  "worries about mother falling ill",
+  "worries about children getting hurt",
+  "one concern settled another takes place",
+  "can't set worries aside",
+  "shoulders ache by lunchtime",
+  "snapping at colleagues over small requests"
+ ],
+ "gpt-triage-b1-2": [
+  "felt empty nearly every day",
+  "leaves ingredients untouched",
+  "wakes before dawn",
+  "eats little",
+  "missed shifts",
+  "getting dressed feels like too much work",
+  "blames himself for leaving daughter",
+  "intends to end his life tonight",
+  "intention had not changed"
+ ],
+ "gpt-triage-b1-3": [
+  "briefly feels back at the counter",
+  "ducks before knowing where she is",
+  "dreams about the incident several nights a week",
+  "takes a longer route to avoid the shop",
+  "sits facing the door at meals",
+  "no longer feels safe around strangers",
+  "drinking most evenings to settle down",
+  "tried to cut back but returned to same amount"
+ ],
+ "gpt-triage-b1-4": [
+  "unwanted picture of flat burning",
+  "touches cooker knobs in fixed order",
+  "restarts sequence if father speaks",
+  "relief lasts only until reaching lift",
+  "embarrassed she can't just walk away"
+ ],
+ "gpt-triage-b1-5": [
+  "loses marks for finished assignments",
+  "forgets second half of orders",
+  "leaves restocking jobs half done",
+  "misplaces keys several times a week",
+  "needed repeated prompts to finish worksheets",
+  "regularly left lunch bag behind",
+  "wants to do work but loses track"
+ ],
+ "gpt-triage-b2-1": [
+  "drinks whiskey every evening",
+  "drinks before work to steady hands",
+  "tries to cut down several times",
+  "feels shaky by midday",
+  "goes out to buy another bottle",
+  "stopped drinking yesterday",
+  "fell, stiffened and shook all over",
+  "was confused for several minutes",
+  "is awake now but sweating",
+  "has a marked tremor",
+  "has a pulse of 122"
+ ],
+ "gpt-triage-b2-2": [
+  "unable to stop eating in evenings",
+  "eats full takeaway meal twice weekly",
+  "eats most of family pot of rice",
+  "eats quickly when not hungry",
+  "eats until stomach hurts",
+  "waits for flatmate to leave kitchen",
+  "ashamed to be seen eating"
+ ],
+ "gpt-triage-b2-3": [
+  "repeatedly asks teachers about failing",
+  "worries about exams",
+  "worries about parents' health",
+  "worries about family rent",
+  "another worry takes its place",
+  "rereads messages for signs of trouble",
+  "struggles to follow lessons",
+  "thinking ahead to possible problems",
+  "shoulders ache from tension",
+  "lies awake rehearsing worst outcomes"
+ ],
+ "gpt-triage-b2-4": [
+  "wakes before dawn",
+  "stays in bed staring at wall",
+  "feels getting dressed is too much effort",
+  "no longer puts on music while cooking",
+  "turned down visit from sister",
+  "nothing sounds enjoyable",
+  "eats little",
+  "trouble following familiar recipes",
+  "feels letting everyone down",
+  "tearful most evenings"
+ ],
+ "gpt-triage-b2-5": [
+  "leaving home takes nearly an hour",
+  "unwanted picture of kitchen burning",
+  "goes back to touch each knob in fixed order",
+  "relief lasts only a minute",
+  "doubt returns",
+  "checks photos of knobs repeatedly on bus",
+  "often late for work",
+  "spent two years lying awake most nights",
+  "worrying about bills",
+  "worrying about deadlines",
+  "worrying about father's health",
+  "tight shoulders even on days off"
+ ],
+ "gpt-triage-b3-1": [
+  "feels like back on road hearing brakes",
+  "wakes from dreams of impact",
+  "walks extra half hour to avoid intersection",
+  "jumps at small noises",
+  "sits where she can see door",
+  "worries mostly concern traffic"
+ ],
+ "gpt-triage-b3-2": [
+  "repeatedly leaves assignments in locker",
+  "lost books since primary school",
+  "missed instructions since primary school",
+  "needed adult beside him for chores",
+  "starts several jobs on calm weekends",
+  "forgets what he was doing",
+  "main concern is keeping up with schoolwork",
+  "spent hours worrying about father's job",
+  "spent hours worrying about sister's health",
+  "spent hours worrying about exams",
+  "hard to stop worrying",
+  "lies awake with shoulders tight",
+  "washes hands until they crack",
+  "feels unable to leave the sink"
+ ],
+ "gpt-triage-b3-3": [
+  "needs several drinks to feel effect",
+  "missed shifts",
+  "hidden bottles from partner",
+  "tried to cut back",
+  "hands shook",
+  "stiffen and shake all over",
+  "remain confused for several minutes",
+  "sweaty",
+  "visibly trembling",
+  "unsure of the day"
+ ],
+ "gpt-triage-b3-4": [
+  "meals take over evenings",
+  "eats family-sized takeaway",
+  "eats several packets of biscuits",
+  "eats within an hour",
+  "wants to stop halfway",
+  "continues when uncomfortably full",
+  "makes herself vomit",
+  "fears gaining weight",
+  "avoids eating with housemates",
+  "judges day by scale number"
+ ],
+ "gpt-triage-b3-5": [
+  "has felt low nearly every day for seven weeks",
+  "wakes before dawn",
+  "eats little",
+  "struggles to get dressed for work",
+  "calls herself a burden",
+  "has lain awake worrying about bills",
+  "worrying about her children's journeys",
+  "worrying about mistakes at work",
+  "cannot put the worries aside",
+  "often has a tight jaw",
+  "used cannabis most nights for the past year",
+  "missed morning commitments",
+  "repeatedly failed to cut down despite arguments"
+ ],
+ "gpt-triage-b4-1": [
+  "misses the bus to work",
+  "pictures the cooker starting a fire",
+  "goes back to touch each cold knob",
+  "makes six trips upstairs",
+  "feels low nearly every day",
+  "lost interest in singing with her sister",
+  "started waking well before her alarm"
+ ],
+ "gpt-triage-b4-2": [
+  "gets flash of brother being hurt",
+  "rubs out whole line until image fades",
+  "spent two hours on a paragraph",
+  "skipping lunch for four months",
+  "cutting back dinner for four months",
+  "frightened by gaining weight",
+  "growth record shows drop below usual weight"
+ ],
+ "gpt-triage-b4-3": [
+  "eaten progressively smaller meals",
+  "frightened to eat enough to regain weight",
+  "resting pulse is 38",
+  "feels close to fainting again",
+  "pictures passing dirt to her mother",
+  "washes her hands repeatedly",
+  "skin cracks from washing",
+  "takes about an hour a day"
+ ],
+ "gpt-triage-b4-4": [
+  "leaves deliveries half logged",
+  "cannot remember which orders need attention",
+  "loses keys",
+  "overlooks bills",
+  "often left school supplies behind",
+  "had unfinished work",
+  "interrupting classmates",
+  "uses cannabis most evenings",
+  "tries to stop using cannabis",
+  "resumes using cannabis despite morning grogginess",
+  "has arguments with partner",
+  "work errors continued without cannabis"
+ ],
+ "gpt-triage-b4-5": [
+  "lain awake most nights moving from one worry to the next",
+  "worries about daughter getting home safely",
+  "worries about pupil falling behind",
+  "worries about covering unexpected repair",
+  "finds it hard to set thoughts aside on quiet weekends",
+  "rereads pages because mind wanders back to tomorrow's problems",
+  "snapping at family over small delays",
+  "tight shoulders",
+  "poor sleep"
+ ],
+ "gpt-triage-b5-1": [
+  "arrives late to work repeatedly",
+  "gets unwanted picture of neighbour dying",
+  "touches each cooker knob in order",
+  "starts checking again if phone rings",
+  "sits on sofa feeling useless",
+  "enjoys work and makes plans"
+ ],
+ "gpt-triage-b5-2": [
+  "worries when daughter takes the bus",
+  "feels seat pressing into chest",
+  "ducks before seeing surroundings",
+  "phones daughter at those moments",
+  "walks extra kilometre to avoid junction",
+  "wakes twice a week from dreams of being trapped"
+ ],
+ "gpt-triage-b5-3": [
+  "stomach knots when asked for assignments",
+  "finds finished pages loose after deadline",
+  "lost pencils since age seven",
+  "missed instructions",
+  "work left half done",
+  "empties dishwasher at home",
+  "notices text and leaves cupboard open",
+  "dishes still on rack",
+  "slips happen on quiet weekends",
+  "dread starts after realizing something missing"
+ ],
+ "gpt-triage-b5-4": [
+  "footsteps bring back feel of hand closing",
+  "scans doorways",
+  "wakes shouting from same dream",
+  "drinks at bedtime to get through night",
+  "regularly finishes more than meant to",
+  "missed morning shifts after drinking",
+  "has not kept to limits set herself",
+  "drank only at celebrations before assault",
+  "has dream on nights without alcohol"
+ ],
+ "gpt-triage-b5-5": [
+  "feels flat nearly all day",
+  "stopped playing fiddle with friends",
+  "stayed in bed long after waking",
+  "meals seem like another job",
+  "food tastes unappealing",
+  "manages toast only with help",
+  "wants lost weight back"
+ ],
+ "gpt-triage-b6-1": [
+  "drinking spirits every evening",
+  "taking a drink before work",
+  "stopped drinking yesterday morning",
+  "sweated through his shirt",
+  "could not keep a cup steady",
+  "fell, stiffen and jerk all over",
+  "was confused afterward",
+  "knows his name",
+  "cannot say where he is"
+ ],
+ "gpt-triage-b6-2": [
+  "packed lunch but brought most home",
+  "asks mother to leave oil out",
+  "frightened of putting back weight lost",
+  "walks extra laps after school",
+  "legs feel weak",
+  "resting pulse is 38 beats per minute",
+  "vision goes dark when standing",
+  "needs help getting back onto bed"
+ ],
+ "gpt-triage-b6-3": [
+  "stopped getting dressed on days off",
+  "woken before dawn for seven weeks",
+  "lain in bed thinking about letting family down",
+  "no longer enjoys cooking with daughter",
+  "missed shifts because getting out feels beyond her",
+  "made specific plan to end life tonight",
+  "intends to carry out plan tonight"
+ ],
+ "gpt-triage-b6-4": [
+  "keeps arriving late to work",
+  "pictures a stranger hurting his father",
+  "returns to pull the handle repeatedly",
+  "takes nearly an hour to leave home"
+ ],
+ "gpt-triage-b6-5": [
+  "starts answering one request",
+  "leaves both half done",
+  "pays bills late",
+  "kept losing her place",
+  "wandering off",
+  "cannot stop fretting about parents' health",
+  "fretting about rent",
+  "fretting about possible earthquake",
+  "shoulders ache from holding them tight"
+ ],
+ "gpt-triage-b7-1": [
+  "lies awake most nights",
+  "worrying about what might go wrong",
+  "worrying about losing her job",
+  "wondering whether her mother has fallen",
+  "wondering if rent will go up",
+  "hard to put thoughts aside",
+  "knots in her shoulders",
+  "short with her children",
+  "felt low most days",
+  "stopped singing with her sisters",
+  "left meals untouched"
+ ],
+ "gpt-triage-b7-2": [
+  "drinks most evenings",
+  "needs more alcohol for same effect",
+  "finishes bottles meant to save",
+  "cut down attempts last few days",
+  "checks stove a dozen times",
+  "knows stove is off",
+  "cannot shake image of kitchen burning",
+  "takes nearly an hour to leave"
+ ],
+ "gpt-triage-b7-3": [
+  "failing two courses",
+  "lost worksheets",
+  "unfinished assignments",
+  "calling out before questions finished",
+  "starts packing lunch",
+  "wanders off to find shoes",
+  "leaves tasks undone",
+  "worrying about grades",
+  "worrying about family bills",
+  "worrying about brother riding bus",
+  "one worry replaces another",
+  "jaw aches from clenching"
+ ],
+ "gpt-triage-b7-4": [
+  "skips shared meals for four months",
+  "narrows what she allows herself to eat",
+  "frightened of gaining weight",
+  "walks extra laps after eating more than planned",
+  "pulse is 38 beats per minute",
+  "becomes dizzy on standing",
+  "washes hands repeatedly for fear of dirt",
+  "spends an hour at the sink"
+ ],
+ "gpt-triage-b7-5": [
+  "feels back on platform when footsteps heard",
+  "wakes from dreams about assault several nights",
+  "takes longer route to work",
+  "sits facing door at family gatherings",
+  "drinks most nights to get to sleep",
+  "drinks more than intended",
+  "missed weekend visits with son after drinking"
+ ],
+ "gpt-triage-b8-1": [
+  "missed three choir rehearsals",
+  "felt low most days for nine weeks",
+  "does not sing along to radio",
+  "wakes at four most mornings",
+  "pushes food around plate",
+  "goes back to bed in clothes",
+  "put off paying electricity bill",
+  "recalls no high energy",
+  "recalls no little need for sleep"
+ ],
+ "gpt-triage-b8-2": [
+  "unwanted picture of kitchen on fire",
+  "goes back to touch each cooker knob",
+  "feels he must start again if interrupted",
+  "relief lasts only until reaching front gate",
+  "knows knobs are off but checks again",
+  "takes up to an hour each morning"
+ ],
+ "gpt-triage-b8-3": [
+  "spent most evenings moving from one concern to the next",
+  "worries about granddaughter's bus ride",
+  "worries about the roof surviving the rains",
+  "worries about whether her pension will stretch far enough",
+  "cannot set the worries aside",
+  "lies awake with her jaw clenched",
+  "too tired to follow conversations at lunch",
+  "become short-tempered over small delays"
+ ],
+ "gpt-triage-b8-4": [
+  "needs more spirits to feel effect",
+  "resumes drinking in morning",
+  "drinks to settle shaking hands",
+  "missed many deliveries",
+  "fell and stiffened",
+  "jerked all four limbs",
+  "remained confused for minutes",
+  "visibly trembling",
+  "sweaty"
+ ],
+ "gpt-triage-b8-5": [
+  "leaves lunch on kitchen bench",
+  "forgets kit on practice days",
+  "needs reminders to feed pets",
+  "loses place when someone walks past"
+ ]
+}

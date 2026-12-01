@@ -1,0 +1,399 @@
+{
+ "h001": [
+  "limits eating to avoid weight gain",
+  "avoids foods fearing choking or sickness",
+  "dislikes certain food textures",
+  "asks if eating right amount",
+  "asks if body is okay",
+  "preoccupied with weight concerns",
+  "seeks constant reassurance"
+ ],
+ "h002": [
+  "stays away from many meals",
+  "worried about choking on food",
+  "feel sick from food",
+  "bothered by how food feels",
+  "frequently look at themselves in mirrors",
+  "try on clothing to gauge body",
+  "asked if they had eaten enough",
+  "asked if body was changing",
+  "concerns dominate the conversation",
+  "seek constant reassurance"
+ ],
+ "h003": [
+  "spends time looking at mirrors",
+  "gauges how body appears",
+  "feels strong urge to exercise",
+  "pushes to work out when tired",
+  "asks others to confirm eating enough",
+  "asks others to confirm appearance acceptable"
+ ],
+ "h004": [
+  "constant need to exercise",
+  "cannot miss exercise",
+  "spends time looking at mirrors",
+  "checking how body looks",
+  "feels uneasy if cannot check",
+  "eating guided by strict rules",
+  "specific foods allowed only",
+  "repeatedly assess body size",
+  "patterns dominate thoughts and routine"
+ ],
+ "h005": [
+  "spends time looking at body parts",
+  "feels strong urge to exercise",
+  "does mandatory workouts",
+  "follows strict eating rules",
+  "allows only certain foods",
+  "thinks food influences appearance",
+  "thinks food gives control over eating",
+  "patterns occupy daily thoughts",
+  "patterns occupy daily activities"
+ ],
+ "h006": [
+  "purposely eats very little",
+  "afraid of becoming bigger",
+  "stays away from particular foods",
+  "worry food could get stuck",
+  "worry food could make them vomit",
+  "dislike the way food feels",
+  "repeatedly asks if they ate enough",
+  "repeatedly asks if body is changing",
+  "highly preoccupied with these worries",
+  "seeks constant reassurance"
+ ],
+ "h007": [
+  "worried food gets stuck",
+  "worried food causes vomiting",
+  "worried about uncomfortable texture",
+  "spends time looking in mirrors",
+  "constantly evaluates body appearance",
+  "adheres to strict eating guidelines",
+  "insists rules connected to shape",
+  "eating follows ritualistic pattern",
+  "repeated checks of portions",
+  "need to follow same steps"
+ ],
+ "h008": [
+  "steers clear of many meals",
+  "worries textures might cause choking",
+  "worries textures might make her sick",
+  "constantly looks at herself in mirrors",
+  "checks her body for changes",
+  "follows strict eating guidelines",
+  "insists rules linked to shape perception",
+  "needs control over eating",
+  "patterns dominate daily routine",
+  "affects ability to enjoy food"
+ ],
+ "h009": [
+  "spends time looking in mirrors",
+  "measures different parts of body",
+  "expresses worry about appearance",
+  "cuts back on food",
+  "afraid of adding extra pounds",
+  "meals governed by strict rules",
+  "rules revolve around shape concerns",
+  "controls what put into mouth",
+  "pattern dominates thoughts about eating",
+  "pattern dominates thoughts about body image"
+ ],
+ "h010": [
+  "constantly looks at themselves in mirrors",
+  "compares appearance to ideal image",
+  "feels strong urge to exercise",
+  "must keep moving",
+  "frequently seeks reassurance about eating",
+  "seeks reassurance about body looks"
+ ],
+ "h011": [
+  "looks at reflection frequently",
+  "worries about body appearance",
+  "feels urge to exercise daily",
+  "becomes uncomfortable without symmetry",
+  "spends time washing hands repeatedly",
+  "cleans home repeatedly"
+ ],
+ "h012": [
+  "urge to work out each day",
+  "avoids foods fearing they get stuck",
+  "avoids foods fearing vomiting",
+  "avoids foods due to mouth feel",
+  "prefers surroundings to be organized",
+  "objects placed evenly",
+  "uncomfortable when things out of place",
+  "needing to count things",
+  "repeat certain phrases silently"
+ ],
+ "h013": [
+  "urge to engage in physical activity",
+  "feels must do activity when tired",
+  "avoids many meals",
+  "worries she might choke",
+  "worries she might become ill",
+  "dislikes certain mouthfeel of foods",
+  "expresses strong concerns about germs",
+  "washes hands repeatedly",
+  "steers clear of dirty places",
+  "verifies doors are locked",
+  "verifies appliances are turned off"
+ ],
+ "h014": [
+  "spends time looking at body",
+  "frequently measures body shape",
+  "frequently compares body shape",
+  "urge to work out often",
+  "workout dominates their day",
+  "unable to skip workout sessions",
+  "repeatedly checks mirrors",
+  "repeatedly checks clothing",
+  "repeatedly checks other cues",
+  "engages in frequent washing rituals",
+  "engages in frequent cleaning rituals"
+ ],
+ "h015": [
+  "stays away from many meals",
+  "worry they might choke",
+  "feel sick from food",
+  "unsettled by food texture",
+  "persistent urge to work out",
+  "must keep moving even when exhausted",
+  "spending time on mental habits",
+  "silently counting to calm themselves",
+  "repeating certain words to calm themselves",
+  "unwanted strange thoughts about hurting others",
+  "thoughts feel completely foreign"
+ ],
+ "h016": [
+  "spends time looking at reflection",
+  "assesses how body appears",
+  "limits eating to avoid getting larger",
+  "devotes hours washing hands",
+  "devotes hours cleaning surroundings",
+  "arranges objects in precise way",
+  "feels uncomfortable when things not aligned",
+  "feels uncomfortable when things not balanced"
+ ],
+ "h017": [
+  "constantly looks at body in mirrors",
+  "worries about how they appear",
+  "overwhelming need to exercise",
+  "feels must work out when tired",
+  "extremely concerned about germs",
+  "avoids situations they think might be dirty",
+  "spends long portion of day on routines",
+  "performs repetitive routines that take considerable time"
+ ],
+ "h018": [
+  "limits eating due to weight worry",
+  "frequently looks in mirrors",
+  "measures body parts for changes",
+  "worries germs are everywhere",
+  "worries surfaces are contaminated",
+  "spends time washing hands",
+  "spends time cleaning surroundings"
+ ],
+ "h019": [
+  "overwhelming urge to exercise daily",
+  "avoids foods fearing they get stuck",
+  "avoids foods fearing vomiting",
+  "avoids foods due to texture",
+  "constant need to arrange items neatly",
+  "becomes uncomfortable when things out of place",
+  "spends great time washing hands",
+  "spends great time cleaning surfaces"
+ ],
+ "h020": [
+  "feels compelled to work out daily",
+  "limits food due to weight worries",
+  "skips meals or cuts portions",
+  "spends time arranging objects for balance",
+  "follows detailed daily routines over an hour",
+  "feels uneasy if routines are not completed"
+ ],
+ "h021": [
+  "follows strict meal routines",
+  "insists on particular steps",
+  "requests confirmation nothing dangerous",
+  "worries about doors and locks",
+  "needs objects arranged in certain way",
+  "feels unsettled when not symmetrical",
+  "struggles with these patterns"
+ ],
+ "h022": [
+  "follows strict ritualistic rules around meals",
+  "insists foods prepared or eaten specifically",
+  "seeks confirmation doors are locked",
+  "asks for reassurance many times",
+  "reports intrusive thoughts about hurting others",
+  "finds thoughts foreign and unsettling",
+  "finds behaviors distressing"
+ ],
+ "h023": [
+  "follows strict eating patterns",
+  "consumes foods prepared in particular way",
+  "eats at set times",
+  "asks clinician to confirm doors locked",
+  "asks clinician to confirm nothing dangerous present",
+  "seeks reassurance throughout session",
+  "reports intrusive thoughts about hurting someone",
+  "describes thoughts as foreign and distressing",
+  "experiences considerable anxiety",
+  "interferes with daily life"
+ ],
+ "h024": [
+  "believes specific meal prep prevents bad things",
+  "repeatedly seeks confirmation she is safe",
+  "asks for reassurance many times",
+  "feels uneasy unless objects are arranged symmetrically",
+  "spends time adjusting objects until they feel right"
+ ],
+ "h025": [
+  "strict rules around food preparation",
+  "insists deviation feels unsafe",
+  "asks if bad things will happen",
+  "worries about germs intensely",
+  "washes hands many times",
+  "avoids touching unclean surfaces",
+  "preoccupied with rituals",
+  "engages in reassurance seeking"
+ ],
+ "h026": [
+  "follows strict eating rules",
+  "believes patterns keep them safe",
+  "asks others to double-check safety",
+  "asks others to check doors are locked",
+  "asks others to check situations feel right",
+  "has intrusive thoughts about hurting people",
+  "finds thoughts foreign and unsettling",
+  "appears anxious about experiences",
+  "seeks reassurance throughout session"
+ ],
+ "h027": [
+  "follows strict meal patterns",
+  "insists on particular steps",
+  "asks if doors are locked",
+  "needs reassurance many times",
+  "worries about germs",
+  "avoids dirty surfaces",
+  "washes hands frequently"
+ ],
+ "h028": [
+  "follows strict meal rules",
+  "eats only specially prepared foods",
+  "believes rules keep them safe",
+  "asks if doors are locked",
+  "asks if nothing dangerous is present",
+  "seeks reassurance many times",
+  "worries strongly about germs",
+  "needs to wash hands intensely",
+  "avoids touching dirty surfaces",
+  "behaves to feel correct",
+  "behaves to prevent possible harm"
+ ],
+ "h029": [
+  "eats foods in specific sequence",
+  "feels necessary to keep safe",
+  "asks if doors are locked",
+  "asks if nothing harmful present",
+  "seeks reassurance many times",
+  "needs objects aligned and balanced",
+  "uncomfortable when not in order"
+ ],
+ "h030": [
+  "eats foods prepared in specific way",
+  "needs continual reassurance from others",
+  "asks clinician to confirm everything is safe",
+  "worry about germs and contamination",
+  "avoid touching surfaces",
+  "wash hands repeatedly"
+ ],
+ "h031": [
+  "repeatedly asks for reassurance",
+  "worry about many everyday concerns",
+  "muscles feel tight and sore",
+  "neck and shoulders feel tight",
+  "persistent worry hard to control",
+  "worry interferes with relaxing"
+ ],
+ "h032": [
+  "repeatedly seeks reassurance",
+  "asks if everything is okay",
+  "worries about work deadlines",
+  "worries about household chores",
+  "worries about social interactions",
+  "finds worries overwhelming",
+  "struggles to let worries go",
+  "tries to focus on other things",
+  "anxiety appears pervasive",
+  "anxiety difficult to control"
+ ],
+ "h033": [
+  "repeatedly asked for reassurance",
+  "worried about many routine matters",
+  "thoughts dominated most of their day",
+  "feeling constantly on edge",
+  "sensation of tightness in muscles",
+  "stiffness in muscles",
+  "muscle tension worsens with stress",
+  "marked by ongoing anxiety",
+  "marked by physical tension"
+ ],
+ "h034": [
+  "repeatedly seeks reassurance",
+  "worry over many ordinary matters",
+  "feeling of tightness in body",
+  "stiffness in neck and shoulders",
+  "difficult to relax"
+ ],
+ "h035": [
+  "looks to clinician for reassurance",
+  "unable to calm their mind",
+  "persistent hard-to-control worry",
+  "worry about work",
+  "worry about health",
+  "worry about household responsibilities"
+ ],
+ "h036": [
+  "feeling constantly on edge",
+  "persistent stream of thoughts",
+  "difficult to quiet thoughts",
+  "repeatedly asks for confirmation",
+  "seeking reassurance many times",
+  "struggle to stop worrying",
+  "worrying about routine tasks",
+  "worrying about finances",
+  "worrying about health",
+  "worrying about relationships",
+  "feeling exhausted"
+ ],
+ "h037": [
+  "repeatedly seeks confirmation things are okay",
+  "asking for reassurance about everyday concerns",
+  "feeling constantly on edge",
+  "worrying about many ordinary matters",
+  "worrying about work",
+  "worrying about health",
+  "worrying about household tasks",
+  "thoughts are persistent",
+  "thoughts are hard to stop"
+ ],
+ "h038": [
+  "asks to confirm everything is okay",
+  "feeling of unease difficult to quiet",
+  "preoccupied with broad range of matters",
+  "thoughts more intense than normal",
+  "continues to seek reassurance"
+ ],
+ "h039": [
+  "asks for reassurance repeatedly",
+  "worried about many routine matters",
+  "anxiety spreads across daily life",
+  "muscles feel tight and tense"
+ ],
+ "h040": [
+  "constant tension in shoulders and neck",
+  "worrying about many ordinary matters",
+  "asks clinician to confirm everything is alright"
+ ]
+}
