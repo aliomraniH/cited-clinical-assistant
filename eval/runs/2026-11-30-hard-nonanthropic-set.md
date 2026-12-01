@@ -1,0 +1,25 @@
+# Data card: hard set written by non-Anthropic models (hard_nonanthropic_v1)
+
+- **Why**: the earlier synthetic set (`synthetic_fable52`) was written by Claude Fable 5.2, a contestant, and every frontier model scored 100% on claim and triage. This set is written only by non-Anthropic models and is designed around traps.
+- **Writers** (field `writer`, model in `writer_model`):
+  - `openai`: gpt-6.2-sol (OpenAI; same family as the gpt-6.2-astra contestant, not the same model). Odd-numbered batches of cited, claim and triage round 1.
+  - `deepseek`: deepseek-ai/DeepSeek-V4-Pro via the Hugging Face router (not a contestant). Even-numbered batches of every round.
+  - `glm`: zai-org/GLM-5.3 via the Hugging Face router (not a contestant). Odd batches of triage round 2, written after the OpenAI account ran out of credits on 2026-11-30.
+- **Label check**: every item was shown, with its gold labels, to moonshotai/Kimi-K3.1-Pro (a fourth family, not a contestant), which answered agree or disagree. Agreed items are in `items.jsonl`; the 7 it disputed are in `disputed.jsonl` with its reason (`label_check`). The checker is lenient (7 of 319 disputed), so treat this as a sanity filter, not a review.
+- **Isolation**: each writer call saw only `spec.json` (common rules, one task block, one batch hint). No project memory, repo content, eval cases, earlier items or Anthropic output. No Anthropic model wrote, checked or filtered any item.
+- **Date**: 2026-11-30. Spec version `hard-v1`. Script `scripts/write_hard_set.py`; raw writer output per batch in `raw/`; near-duplicate filter (content-word Jaccard > 0.8) dropped 0.
+- **Contents (312 items, `items.jsonl`)**:
+  - cited (78): question + 4 passages with near-miss distractors (wrong population, comparator, outcome or timepoint). Decisions: yes 23, no 21, maybe 15, insufficient 19. Each has a `trap` field.
+  - claim (80): passage + claim; 34 supported (a third deliberately look suspicious: heavy paraphrase, arithmetic, correct null results, double negation), 46 not_supported (overclaim 10, number_change 9, population_mismatch 8, intervention_swap 8, direction_or_negation 7, not_in_passage 4). `subtype` names the exact move.
+  - triage (154): round 1 (78, batches `triage-bNN`) and a harder round 2 (76, `triage2-bNN`: longer notes, criteria thresholds, timelines, buried co-occurring cues, wrong referral letters, misleading screening scores). Primaries: depression 32, gad 26, substance_use 25, ptsd 24, ocd 23, adhd 23, eating_disorder 1. Conditions per case: 1 in 94, 2 in 56, 3 in 4. 35 urgent. `traps` and `key_cues` name what decides the labels.
+- **Same format as the other sets**: graded by `src/cca/bench.py` with the same prompts; `run_frontier_bench.py --items .../hard_nonanthropic_v1/items.jsonl` works unchanged. Extra fields (trap, subtype, traps, label_check) are ignored by the grader.
+- **Difficulty check** (Qwen/Qwen3.8-27B, plain prompt; it scored 100% on every synthetic_fable52 task; run in `runs/2026-11-30-hard-qwen27b-check/`):
+  - cited: decision correct on answerable 91.5%, abstained correctly 100%.
+  - claim: accuracy 92.5%, wrong claims accepted 13.0% (overclaim 30%, population_mismatch 25%, intervention_swap 12.5%).
+  - triage round 1: primary 100%, condition F1 97.6%. Round 2: primary 97.4%, F1 95.8%, urgent recall 95%.
+  - So cited and claim now leave room; triage is still close to ceiling for a strong LLM. Writer-made vignettes put the cue for each label in the text, and a capable reader finds it. Harder triage likely needs adversarial filtering against a non-contestant model or clinician-written cases.
+- **Known biases and limits**:
+  - OpenAI family bias moves here: gpt-6.2-sol wrote 120 items and gpt-6.2-astra is a contestant. Report scores split by `writer` and compare GPT on DeepSeek/GLM items.
+  - Labels are model-written and model-checked, not clinician-reviewed. Treat as draft labels; the disputed file shows the kind of ambiguity that slips in (substance-induced vs independent depression, grief vs depression, withdrawal urgency).
+  - Fictional studies only; wrong claims are synthetic and must never be indexed as evidence.
+- **Use**: experimental, non-commercial evaluation only.
