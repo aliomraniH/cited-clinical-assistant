@@ -7,6 +7,7 @@ Contestants run here (keys live in the cloud environment):
            (Qwen3.5-9B phrase extractor, SapBERT matching, triage.py, negation-aware risk check in risk.py)
            with the LLM triage step (llm_triage.py, Qwen3.8-27B names primary / co_occurring)
   fable_api Claude Fable 5.2 through the Anthropic API (CCA_ANTHROPIC_KEY), the no-click route
+  ours_nothink cited items only: the answerer with thinking off + retry on empty content
   qwen27b  reference row: Qwen/Qwen3.8-27B with the plain prompt on every task
 
 Claude Fable 5.2 runs inside the context-free benchmark artifact (sample capability); export its
@@ -38,12 +39,15 @@ HF = os.environ.get("CCA_BASE_URL", "https://router.huggingface.co/v1").rstrip("
 _lock = threading.Lock()
 
 
-def chat(url: str, model: str, prompt: str, openai: bool) -> str:
+def chat(url: str, model: str, prompt: str, openai: bool, reasoning_effort: str | None = None,
+         retry_empty: bool = False) -> str:
     body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
     if openai:
         body["max_completion_tokens"] = 16000
     else:
         body.update(temperature=0.0, max_tokens=6000)
+    if reasoning_effort:
+        body["reasoning_effort"] = reasoning_effort
     for attempt in range(4):
         try:
             r = requests.post(f"{url}/chat/completions", json=body, timeout=300,
@@ -51,7 +55,10 @@ def chat(url: str, model: str, prompt: str, openai: bool) -> str:
             if r.status_code in (429, 500, 502, 503, 504):
                 raise requests.HTTPError(f"{r.status_code}")
             r.raise_for_status()
-            return r.json()["choices"][0]["message"].get("content") or ""
+            text = r.json()["choices"][0]["message"].get("content") or ""
+            if not text and retry_empty and attempt < 3:
+                raise requests.HTTPError("empty content")
+            return text
         except (requests.RequestException, KeyError) as e:
             if attempt == 3:
                 raise
@@ -132,6 +139,9 @@ def respond(contestant: str, item: dict) -> tuple[str, str]:
         if item["task"] == "claim":
             return "Qwen/Qwen3.8-27B", chat(HF, "Qwen/Qwen3.8-27B", p, False)
         return "cca-triage(Qwen3.5-9B+SapBERT+Qwen3.8-27B)", ours_triage(item["vignette"])
+    if contestant == "ours_nothink" and item["task"] == "cited":
+        # diagnostic: the cited answerer with thinking off and a retry on empty content, as the service now calls it
+        return "Qwen/Qwen3.5-9B(reasoning_effort=none)", chat(HF, "Qwen/Qwen3.5-9B", p, False, "none", True)
     raise ValueError(contestant)
 
 
