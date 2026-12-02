@@ -101,3 +101,20 @@ Ali asked to swap the weak-point fine-tunes in for SapBERT and rerun. `run_front
 - **Rules only, the fine-tunes are not better.** Hard primary: SapBERT vs a_sym 21/15 paired wins, p = 0.41 (no difference); SapBERT vs ab 32/12, p = 0.004 (ab significantly worse). a_sym helps condition F1 on the synthetic set (80 vs 75.8) but not on the hard set.
 - **The crisis gate does not use embeddings**, so it explains none of the 33 crisis-routed misses either way.
 - **Decision**: keep SapBERT as the default. The fine-tunes were trained for claim-vs-passage checks (ab) and symptom negation (a_sym); their measured gains were in the claim gate and the ED vs OCD trap check, which this benchmark's claim and triage paths do not exercise. Measuring the grounded verifier with the ab gate on the hard claim set is the test that matches what they were trained for.
+
+## Addendum 2: fine-tuned embeddings as the claim gate on the hard claim set (2026-12-02)
+
+`scripts/claim_gate_bench.py`, no new model calls: it takes our verdicts from the 2026-12-01 run (Qwen3.8-27B, plain prompt) on the 80 hard claims (34 true, 46 wrong) and applies the gate from `run_weak_devil.py`: a claim the model accepted is overruled when its best sentence similarity to the passage is below the threshold. The thresholds are frozen from the weak-point run (base 0.916, a_sym 0.916, ab 0.908); SapBERT had no claim-gate threshold, so it gets one matched to base's true-rejected rate. Results: project files `benchmark/runs/2026-12-02-claim-gate/`.
+
+| Gate | AUROC true vs wrong | Accuracy | Wrong accepted | True rejected | vs no gate (wins / losses) |
+|---|---|---|---|---|---|
+| none (model only) | - | **93.8** | 6.5 (3/46) | 5.9 (2/34) | - |
+| bge-small base | 0.145 | 57.5 | 0 | 100 | 3 / 32 |
+| SapBERT | 0.309 | 58.8 | 0 | 97.1 | 3 / 31 |
+| a_sym | 0.251 | 57.5 | 0 | 100 | 3 / 32 |
+| ab | 0.265 | 57.5 | 0 | 100 | 3 / 32 |
+
+- **Every gate makes the verifier much worse here** (p < 0.001 for each), because it rejects nearly every true claim.
+- **AUROC is below 0.5 for all four embedders**: on this set, wrong claims look *more* like a passage sentence than true claims do. The hard set's true claims are derived (ratios, differences, synthesis across sentences, e.g. "the first gap was half again as large as the second"), while its wrong claims are small edits of one sentence. The weak-point training data was the opposite (true = paraphrase of one sentence), which is why the frozen thresholds (~0.91) sit above almost every true claim here (median similarity 0.51-0.74).
+- The fine-tunes are less inverted than base bge-small (0.25-0.27 vs 0.145), but no threshold helps: to catch even one of the 3 wrong claims the model accepted, a gate would also have to reject 11 to 28 of the 32 true claims it accepted, depending on the embedder.
+- **Decision**: keep the claim gate off for derived or multi-sentence claims. A sentence-similarity gate only fits single-sentence restatements; the hard set's remaining errors (2 overclaims, 1 population mismatch) need a reasoning check, such as the checklist prompt from the weak-point run, not an embedding.
